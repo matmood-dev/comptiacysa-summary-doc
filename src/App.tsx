@@ -5,11 +5,12 @@ import LessonView from './components/LessonView'
 import Sidebar from './components/Sidebar'
 import ScrollButtons from './components/ScrollButtons'
 import { lessons } from './data/lessons'
+import { useLessonRoute } from './hooks/useLessonRoute'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import './App.css'
 
 export default function App() {
-  const [activeId, setActiveId] = useLocalStorage<number>('cysa-study:active-lesson', 1)
+  const { activeId, navigate } = useLessonRoute(lessons.length)
   const [completed, setCompleted] = useLocalStorage<number[]>('cysa-study:completed', [])
   const [query, setQuery] = useState('')
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -33,7 +34,7 @@ export default function App() {
   }, [])
 
   const selectLesson = (id: number) => {
-    setActiveId(id)
+    navigate(id)
     setSidebarOpen(false)
   }
 

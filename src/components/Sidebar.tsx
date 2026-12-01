@@ -76,12 +76,16 @@ export default function Sidebar({
               const isActive = lesson.id === activeId
               const isDone = completed.includes(lesson.id)
               return (
-                <button
+                <a
                   key={lesson.id}
+                  href={`/lesson-${lesson.id}`}
                   className={`lesson-link ${isActive ? 'is-active' : ''} ${
                     lesson.status === 'coming' ? 'is-coming' : ''
                   }`}
-                  onClick={() => onSelect(lesson.id)}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    onSelect(lesson.id)
+                  }}
                   aria-current={isActive ? 'page' : undefined}
                 >
                   <span className="lesson-num">
@@ -89,7 +93,7 @@ export default function Sidebar({
                   </span>
                   <span className="lesson-name">{lesson.title}</span>
                   {lesson.status === 'coming' && <span className="soon-badge">Soon</span>}
-                </button>
+                </a>
               )
             })}
             {visible.length === 0 && (

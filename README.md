@@ -18,6 +18,7 @@ Other commands: `npm run build`, `npm run lint`, `npm run preview`.
 - Documentation layout inspired by the reference UI: searchable sidebar, breadcrumbs, rounded cards, warm peach accents and a dark quick-reference panel.
 - Rich lesson content: definitions, comparison tables, exam tips, ordered steps and checklists.
 - A collapsible 20-question multiple-choice test with instant right/wrong feedback, a reveal-all answer key, a final score out of 100 and a retake button.
+- Every lesson has its own URL (`/lesson-1` through `/lesson-14`); visiting `/` opens Lesson 1. Navigation uses the browser History API, so back/forward works and links can be copied or bookmarked. If you deploy to static hosting, add a rewrite rule that serves `index.html` for unknown paths.
 - All study progress (active lesson, completed lessons, checklist items and every quiz answer/reveal/score) is saved in `localStorage` and restored on reload.
 - On-this-page navigation, previous/next lesson pagination and a completion checklist saved in `localStorage`.
 - Responsive layout: the sidebar becomes a slide-out drawer on smaller screens, with floating go-to-top / go-to-bottom buttons for the long lesson pages.
