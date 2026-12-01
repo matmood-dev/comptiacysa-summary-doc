@@ -114,3 +114,15 @@ export const TrophyIcon = (props: IconProps) => (
     <path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3" />
   </svg>
 )
+
+export const ArrowUpIcon = (props: IconProps) => (
+  <svg {...base(props)}>
+    <path d="M12 19V5M5 12l7-7 7 7" />
+  </svg>
+)
+
+export const ArrowDownIcon = (props: IconProps) => (
+  <svg {...base(props)}>
+    <path d="M12 5v14M19 12l-7 7-7-7" />
+  </svg>
+)

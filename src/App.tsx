@@ -3,6 +3,7 @@ import ComingSoon from './components/ComingSoon'
 import Header from './components/Header'
 import LessonView from './components/LessonView'
 import Sidebar from './components/Sidebar'
+import ScrollButtons from './components/ScrollButtons'
 import { lessons } from './data/lessons'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import './App.css'
@@ -77,6 +78,8 @@ export default function App() {
           )}
         </main>
       </div>
+
+      <ScrollButtons />
     </div>
   )
 }
