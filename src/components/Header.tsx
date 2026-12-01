@@ -40,12 +40,6 @@ export default function Header({
             aria-label="Search documentation"
           />
         </label>
-        <button className="ghost-btn" type="button">
-          Sign In
-        </button>
-        <button className="solid-btn" type="button">
-          Sign Up
-        </button>
       </div>
     </header>
   )

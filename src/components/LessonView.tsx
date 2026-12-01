@@ -147,7 +147,7 @@ export default function LessonView({
             <span className="section-index">{String(i + 1).padStart(2, '0')}</span>
             <h2>{section.title}</h2>
           </div>
-          <ContentRenderer blocks={section.blocks} />
+          <ContentRenderer blocks={section.blocks} lessonId={lesson.id} />
         </section>
       ))}
 

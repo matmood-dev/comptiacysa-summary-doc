@@ -16,7 +16,9 @@ Other commands: `npm run build`, `npm run lint`, `npm run preview`.
 ## Features
 
 - Documentation layout inspired by the reference UI: searchable sidebar, breadcrumbs, rounded cards, warm peach accents and a dark quick-reference panel.
-- Rich lesson content: definitions, comparison tables, exam tips, ordered steps, checklists and a 20-question multiple-choice quiz with instant right/wrong feedback and a reveal-all answer key.
+- Rich lesson content: definitions, comparison tables, exam tips, ordered steps and checklists.
+- A collapsible 20-question multiple-choice test with instant right/wrong feedback, a reveal-all answer key, a final score out of 100 and a retake button.
+- All study progress (active lesson, completed lessons, checklist items and every quiz answer/reveal/score) is saved in `localStorage` and restored on reload.
 - On-this-page navigation, previous/next lesson pagination and a completion checklist saved in `localStorage`.
 - Responsive layout: the sidebar becomes a slide-out drawer on smaller screens.
 - Press `/` to focus lesson search, `Esc` to close the drawer.

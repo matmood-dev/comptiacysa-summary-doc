@@ -100,3 +100,17 @@ export const LockIcon = (props: IconProps) => (
     <path d="M8 10V7a4 4 0 0 1 8 0v3" />
   </svg>
 )
+
+export const RotateIcon = (props: IconProps) => (
+  <svg {...base(props)}>
+    <path d="M3 12a9 9 0 1 0 3-6.7" />
+    <path d="M3 4v5h5" />
+  </svg>
+)
+
+export const TrophyIcon = (props: IconProps) => (
+  <svg {...base(props)}>
+    <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" />
+    <path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3" />
+  </svg>
+)

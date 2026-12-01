@@ -4,30 +4,16 @@ import Header from './components/Header'
 import LessonView from './components/LessonView'
 import Sidebar from './components/Sidebar'
 import { lessons } from './data/lessons'
+import { useLocalStorage } from './hooks/useLocalStorage'
 import './App.css'
 
-const STORAGE_KEY = 'cysa-completed-lessons'
-
-function loadCompleted(): number[] {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    return stored ? (JSON.parse(stored) as number[]) : []
-  } catch {
-    return []
-  }
-}
-
 export default function App() {
-  const [activeId, setActiveId] = useState(1)
+  const [activeId, setActiveId] = useLocalStorage<number>('cysa-study:active-lesson', 1)
+  const [completed, setCompleted] = useLocalStorage<number[]>('cysa-study:completed', [])
   const [query, setQuery] = useState('')
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [completed, setCompleted] = useState<number[]>(loadCompleted)
 
   const lesson = lessons.find((item) => item.id === activeId) ?? lessons[0]
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(completed))
-  }, [completed])
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })

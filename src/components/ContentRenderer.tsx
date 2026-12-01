@@ -1,20 +1,14 @@
-import { useState } from 'react'
 import type { Block } from '../types'
-import { BulbIcon, CheckIcon, ChevronDown } from './Icons'
+import QuizBlock from './QuizBlock'
+import RememberBlock from './RememberBlock'
+import { BulbIcon } from './Icons'
 
 interface ContentRendererProps {
   blocks: Block[]
+  lessonId: number
 }
 
-export default function ContentRenderer({ blocks }: ContentRendererProps) {
-  const [revealed, setRevealed] = useState<number[]>([])
-  const [selected, setSelected] = useState<Record<number, number>>({})
-  const [checked, setChecked] = useState<number[]>([])
-
-  const toggle = (index: number, list: number[], setter: (next: number[]) => void) => {
-    setter(list.includes(index) ? list.filter((i) => i !== index) : [...list, index])
-  }
-
+export default function ContentRenderer({ blocks, lessonId }: ContentRendererProps) {
   return (
     <div className="blocks">
       {blocks.map((block, index) => {
@@ -124,161 +118,23 @@ export default function ContentRenderer({ blocks }: ContentRendererProps) {
               </div>
             )
 
-          case 'remember': {
-            const allChecked = checked.length === block.items.length
+          case 'remember':
             return (
-              <div key={index} className="remember-box">
-                <button
-                  className="remember-reset"
-                  onClick={() => setChecked(allChecked ? [] : block.items.map((_, i) => i))}
-                  type="button"
-                >
-                  {allChecked ? 'Reset checklist' : 'Mark all as reviewed'}
-                </button>
-                <ul className="remember-list">
-                  {block.items.map((item, i) => {
-                    const isChecked = checked.includes(i)
-                    return (
-                      <li key={i}>
-                        <label className={isChecked ? 'is-checked' : ''}>
-                          <input
-                            type="checkbox"
-                            checked={isChecked}
-                            onChange={() => toggle(i, checked, setChecked)}
-                          />
-                          <span className="custom-check">
-                            <CheckIcon width={12} height={12} />
-                          </span>
-                          <span>{item}</span>
-                        </label>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </div>
+              <RememberBlock
+                key={index}
+                items={block.items}
+                storageKey={`cysa-study:remember:${lessonId}:${index}`}
+              />
             )
-          }
 
-          case 'quiz': {
-            const letter = (n: number) => String.fromCharCode(65 + n)
-            const answeredCount = Object.keys(selected).length
-            const correctCount = block.questions.filter((question, i) => selected[i] === question.answer).length
-            const allRevealed = revealed.length === block.questions.length
-
+          case 'quiz':
             return (
-              <div key={index} className="quiz">
-                <div className="quiz-toolbar">
-                  <span className="quiz-count">
-                    {answeredCount} of {block.questions.length} answered
-                    {answeredCount > 0 && ` · ${correctCount} correct`}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelected({})
-                      setRevealed(allRevealed ? [] : block.questions.map((_, i) => i))
-                    }}
-                  >
-                    {allRevealed ? 'Hide all answers' : 'Reveal all answers'}
-                  </button>
-                </div>
-                <ol className="quiz-list">
-                  {block.questions.map((question, i) => {
-                    const choice = selected[i]
-                    const isRevealed = revealed.includes(i)
-                    const isCorrect = choice === question.answer
-                    const showFeedback = isRevealed || choice !== undefined
-                    const correctText = `${letter(question.answer)}. ${question.options[question.answer]}`
-
-                    return (
-                      <li
-                        key={i}
-                        className={`quiz-card ${isCorrect ? 'is-correct' : ''} ${
-                          choice !== undefined && !isCorrect ? 'is-incorrect' : ''
-                        }`}
-                      >
-                        <div className="quiz-question">
-                          <span className="quiz-num">Q{i + 1}</span>
-                          <p>{question.q}</p>
-                        </div>
-
-                        <div className="quiz-options" role="group" aria-label={`Answers for question ${i + 1}`}>
-                          {question.options.map((option, optionIndex) => {
-                            const isAnswer = optionIndex === question.answer
-                            const isPicked = choice === optionIndex
-                            const classes = [
-                              'quiz-option',
-                              isPicked ? 'is-picked' : '',
-                              showFeedback && isAnswer ? 'is-answer' : '',
-                              showFeedback && isPicked && !isAnswer ? 'is-wrong' : '',
-                            ]
-                              .filter(Boolean)
-                              .join(' ')
-
-                            return (
-                              <button
-                                key={optionIndex}
-                                type="button"
-                                className={classes}
-                                aria-pressed={isPicked}
-                                onClick={() => {
-                                  setSelected((current) => ({ ...current, [i]: optionIndex }))
-                                  setRevealed((current) => current.filter((n) => n !== i))
-                                }}
-                              >
-                                <span className="option-letter">{letter(optionIndex)}</span>
-                                <span className="option-text">{option}</span>
-                                {showFeedback && isAnswer && (
-                                  <CheckIcon width={14} height={14} className="option-mark" />
-                                )}
-                              </button>
-                            )
-                          })}
-                        </div>
-
-                        <div className="quiz-footer">
-                          <button
-                            className="quiz-toggle"
-                            onClick={() => toggle(i, revealed, setRevealed)}
-                            aria-expanded={isRevealed}
-                            type="button"
-                          >
-                            {isRevealed ? 'Hide answer' : 'Reveal answer'}
-                            <ChevronDown width={15} height={15} />
-                          </button>
-                          {showFeedback && (
-                            <div
-                              className={`quiz-feedback ${
-                                isRevealed && choice === undefined
-                                  ? ''
-                                  : isCorrect
-                                    ? 'is-correct'
-                                    : 'is-wrong'
-                              }`}
-                            >
-                              {isRevealed && choice === undefined ? (
-                                <span>
-                                  Answer: <strong>{correctText}</strong>
-                                </span>
-                              ) : isCorrect ? (
-                                <span>
-                                  <strong>Correct!</strong> {correctText}
-                                </span>
-                              ) : (
-                                <span>
-                                  <strong>Not quite.</strong> Correct answer: {correctText}
-                                </span>
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      </li>
-                    )
-                  })}
-                </ol>
-              </div>
+              <QuizBlock
+                key={index}
+                questions={block.questions}
+                storageKey={`cysa-study:quiz:${lessonId}:${index}`}
+              />
             )
-          }
 
           default:
             return null
