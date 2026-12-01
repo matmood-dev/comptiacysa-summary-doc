@@ -3370,12 +3370,452 @@ export const lessons: Lesson[] = [
   },
   {
     id: 6,
-    slug: 'incident-response-fundamentals',
-    title: 'Incident Response Fundamentals',
-    subtitle: 'Understand the incident response lifecycle and team roles.',
-    status: 'coming',
-    minutes: 0,
-    sections: [],
+    slug: 'vulnerability-analysis',
+    title: 'Performing Vulnerability Analysis',
+    subtitle:
+      'Analyze vulnerability scan data, interpret CVSS scores, validate findings, and prioritize remediation using environmental context.',
+    objective: '2.3',
+    status: 'available',
+    minutes: 25,
+    cheatSheet: [
+      'SCAP   OVAL state · ARF report · XCCDF benchmark · CPE/CVE/CCE IDs',
+      'CVSS   0-10 severity score; vector string explains metrics',
+      'RESULT TP real · FP not there · TN clear · FN missed (dangerous)',
+      'CONTEXT Zero-day = no patch · Weaponization = usable exploit',
+    ],
+    sections: [
+      {
+        id: 'scap',
+        title: 'Security Content Automation Protocol (SCAP)',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'SCAP is a collection of standards that provides consistent ways to identify, describe, and report software vulnerabilities and configuration issues.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'SCAP Languages',
+          },
+          {
+            type: 'table',
+            headers: ['Standard', 'Purpose'],
+            rows: [
+              ['OVAL', 'Describes system information, machine state, and reporting.'],
+              ['ARF', 'Standardizes reporting formats for interoperability.'],
+              ['XCCDF', 'Defines security benchmarks, configuration checks, and assessment requirements using XML.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'SCAP Identification Schemes',
+          },
+          {
+            type: 'table',
+            headers: ['Standard', 'Purpose'],
+            rows: [
+              ['CPE', 'Standardized naming format for identifying systems and software.'],
+              ['CVE', 'Unique identifiers for publicly known vulnerabilities.'],
+              ['CCE', 'Identifies configuration issues that may cause vulnerabilities.'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Example CVE format: `CVE-2021-22893`.',
+          },
+          {
+            type: 'remember',
+            items: [
+              'CVE = Vulnerability identification.',
+              'CCE = Configuration issue identification.',
+              'CPE = Platform and software identification.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'cvss',
+        title: 'Common Vulnerability Scoring System (CVSS)',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'CVSS is an industry-standard system used to assign numerical scores to vulnerabilities. It helps organizations understand severity, prioritize remediation, allocate resources, and communicate risk consistently.',
+          },
+          {
+            type: 'callout',
+            title: 'Important',
+            tone: 'warning',
+            text: 'CVSS measures the severity and potential impact of a vulnerability. It does not guarantee that the vulnerability can actually be exploited in a particular environment.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Score Ranges',
+          },
+          {
+            type: 'table',
+            headers: ['Score', 'Severity'],
+            rows: [
+              ['0.0', 'None'],
+              ['0.1–3.9', 'Low'],
+              ['4.0–6.9', 'Medium'],
+              ['7.0–8.9', 'High'],
+              ['9.0–10.0', 'Critical'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Five Steps of CVSS Score Calculation',
+          },
+          {
+            type: 'steps',
+            items: [
+              'Identify the threat agent.',
+              'Identify the affected system.',
+              'Assign a score based on impact.',
+              'Identify the probability of the threat agent accessing the system.',
+              'Calculate the overall CVSS score.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'CVSS Vector String',
+          },
+          {
+            type: 'paragraph',
+            text: 'A vector string provides additional details about the metrics used to calculate a CVSS score. Example: `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H`.',
+          },
+          {
+            type: 'table',
+            headers: ['Metric', 'Meaning', 'Possible values'],
+            rows: [
+              ['AV', 'Attack Vector', 'Physical, Local, Adjacent, Network'],
+              ['AC', 'Attack Complexity', 'High, Low'],
+              ['PR', 'Privileges Required', 'None, Low, High'],
+              ['UI', 'User Interaction', 'None, Required'],
+              ['S', 'Scope', 'Unchanged, Changed'],
+              ['C', 'Confidentiality', 'High, Low, None'],
+              ['I', 'Integrity', 'High, Low, None'],
+              ['A', 'Availability', 'High, Low, None'],
+            ],
+          },
+          {
+            type: 'list',
+            items: [
+              '**Attack Vector (AV):** How the attacker accesses the system.',
+              '**Attack Complexity (AC):** How difficult the attack is.',
+              '**Privileges Required (PR):** What permissions the attacker needs.',
+              '**User Interaction (UI):** Whether another user must perform an action.',
+              '**Scope (S):** Whether the impact extends beyond the vulnerable system’s security context.',
+              '**CIA:** Measures confidentiality, integrity, and availability impacts.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Benefits and Challenges',
+          },
+          {
+            type: 'table',
+            headers: ['Benefits', 'Challenges'],
+            rows: [
+              ['Standardized vulnerability scoring.', 'Does not establish exploitability in a specific environment.'],
+              ['Helps prioritize remediation.', 'Scores may not accurately reflect organizational risk.'],
+              ['Provides detailed vulnerability information.', 'Scoring methodology can change between versions.'],
+              ['Helps allocate resources effectively.', 'May waste resources on vulnerabilities with little actual risk.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'CVSS Tools',
+          },
+          {
+            type: 'list',
+            items: ['Nessus', 'OpenSCAP', 'Qualys', 'OpenVAS', 'SecurityScorecard', 'NIST CVSS Calculator'],
+          },
+        ],
+      },
+      {
+        id: 'vulnerability-validation',
+        title: 'Vulnerability Validation',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Vulnerability validation means reviewing scan results to confirm whether reported vulnerabilities actually exist. Scanners can produce inaccurate results, so analysts must verify findings.',
+          },
+          {
+            type: 'table',
+            headers: ['Result', 'Meaning', 'Example'],
+            rows: [
+              ['True Positive', 'Correctly identifies a vulnerability.', 'Scanner finds default credentials that actually exist.'],
+              ['False Positive', 'Reports a vulnerability that does not exist.', 'Scanner reports software that is no longer installed.'],
+              ['True Negative', 'Correctly identifies that no vulnerability exists.', 'Scanner correctly reports a secure system.'],
+              ['False Negative', 'Fails to identify an existing vulnerability.', 'Scanner misses an insecure cipher configuration.'],
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'False negatives',
+            tone: 'warning',
+            text: 'False negatives are especially concerning because real vulnerabilities remain undetected. Using multiple scanning tools can help reduce false negatives.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Internal vs. External Scans',
+          },
+          {
+            type: 'table',
+            headers: ['External Scan', 'Internal Scan'],
+            rows: [
+              ['Views systems from the Internet.', 'Views systems from inside the private network.'],
+              ['Internet-facing systems are exposed to frequent attacks.', 'Focuses on internal threats and malicious insiders.'],
+              ['Vulnerabilities often require urgent remediation.', 'Remediation usually requires more planning to avoid disrupting operations.'],
+              ['May use a patch-first, test-second approach.', 'Usually requires testing before patching.'],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'vulnerability-context',
+        title: 'Vulnerability Context Considerations',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'CVSS scores should not be considered in isolation. Analysts must consider the organization’s environment and business requirements.',
+          },
+          {
+            type: 'table',
+            headers: ['Factor', 'Explanation'],
+            rows: [
+              ['Availability of patches', 'Whether a security patch exists.'],
+              ['Impact', 'Potential damage caused by exploitation.'],
+              ['Threat actor sophistication', 'The attacker’s ability and resources.'],
+              ['Asset value', 'How important the affected system is.'],
+              ['Weaponization', 'Whether attackers can turn the vulnerability into a working exploit.'],
+              ['Exploitability', 'How easily and likely the vulnerability can be exploited.'],
+            ],
+          },
+          {
+            type: 'tip',
+            text: 'A high CVSS score on an isolated system may be lower priority, while an informational but easily exploitable vulnerability could demand urgent attention.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Zero-Day Vulnerabilities',
+          },
+          {
+            type: 'definition',
+            term: 'Zero-day',
+            text: 'An exploitable vulnerability for which no patch is available.',
+          },
+          {
+            type: 'list',
+            items: [
+              'The vulnerability is newly discovered and the vendor has not released a patch.',
+              'The vulnerability is unknown to the software provider.',
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Scanner limitation',
+            tone: 'warning',
+            text: 'Standard vulnerability scanners generally cannot detect unknown zero-day vulnerabilities because they rely on databases of known vulnerabilities.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'CVSS Score Categories and Metrics',
+          },
+          {
+            type: 'table',
+            headers: ['Category', 'Meaning'],
+            rows: [
+              ['Impact', 'Potential damage caused by the vulnerability.'],
+              ['Exploitability', 'Ease and likelihood of exploiting the vulnerability.'],
+              ['Remediation', 'Cost and effort required to fix the vulnerability.'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Other metrics discussed: Scope (systems/people affected), Confidentiality (data disclosure), Integrity (unauthorized changes), Availability (system unavailability), Privacy (privacy impact), and Operations (security/operations impact).',
+          },
+        ],
+      },
+      {
+        id: 'practice-questions',
+        title: 'Practice Questions',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Work through the questions without looking at the notes. Pick an answer to check it instantly.',
+          },
+          {
+            type: 'quiz',
+            questions: [
+              {
+                q: 'What is the primary purpose of SCAP?',
+                options: [
+                  'Encrypt network traffic',
+                  'Standardize vulnerability identification and reporting',
+                  'Prevent unauthorized physical access',
+                  'Manage user passwords',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'Which SCAP standard describes system information, machine state, and reporting?',
+                options: ['CPE', 'OVAL', 'CVE', 'CCE'],
+                answer: 1,
+              },
+              {
+                q: 'Which standard identifies publicly known vulnerabilities using unique identifiers?',
+                options: ['CCE', 'XCCDF', 'CVE', 'ARF'],
+                answer: 2,
+              },
+              {
+                q: 'What does CPE identify?',
+                options: ['Configuration weaknesses', 'Software and platforms', 'Threat actors', 'Network traffic'],
+                answer: 1,
+              },
+              {
+                q: 'What is the primary purpose of CVSS?',
+                options: ['Identify malware', 'Measure vulnerability severity', 'Encrypt sensitive information', 'Detect unauthorized users'],
+                answer: 1,
+              },
+              {
+                q: 'What is the maximum CVSS score?',
+                options: ['5', '8', '9', '10'],
+                answer: 3,
+              },
+              {
+                q: 'A vulnerability has a CVSS score of 9.8. What is its severity?',
+                options: ['Low', 'Medium', 'High', 'Critical'],
+                answer: 3,
+              },
+              {
+                q: 'Which CVSS metric describes how difficult an attack is to perform?',
+                options: ['Attack Vector', 'Attack Complexity', 'Scope', 'Availability'],
+                answer: 1,
+              },
+              {
+                q: 'Which CVSS metric determines whether an attacker needs administrator or standard-user permissions?',
+                options: ['User Interaction', 'Privileges Required', 'Attack Vector', 'Confidentiality'],
+                answer: 1,
+              },
+              {
+                q: 'In a CVSS vector, what does `AV:N` represent?',
+                options: ['No authentication required', 'Network attack vector', 'No user interaction', 'Network availability'],
+                answer: 1,
+              },
+              {
+                q: 'A scanner reports vulnerable software, but further investigation confirms that the software is not installed. What is this?',
+                options: ['True Positive', 'True Negative', 'False Positive', 'False Negative'],
+                answer: 2,
+              },
+              {
+                q: 'A vulnerability exists, but the scanner fails to identify it. What is this?',
+                options: ['False Positive', 'False Negative', 'True Positive', 'True Negative'],
+                answer: 1,
+              },
+              {
+                q: 'Which scan result is particularly concerning because an actual vulnerability remains undetected?',
+                options: ['True Positive', 'True Negative', 'False Positive', 'False Negative'],
+                answer: 3,
+              },
+              {
+                q: 'What is the main difference between an external and internal vulnerability scan?',
+                options: [
+                  'External scans only examine databases.',
+                  'Internal scans only examine websites.',
+                  'External scans view systems from the Internet, while internal scans view them from inside the network.',
+                  'There is no difference.',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'Why might an organization use a patch-first, test-second approach for an externally exposed vulnerability?',
+                options: [
+                  'External systems are never attacked.',
+                  'Internet-facing systems face a high probability of exploitation.',
+                  'Testing is prohibited.',
+                  'Internal systems are always more vulnerable.',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'Which of the following describes a zero-day vulnerability?',
+                options: [
+                  'A vulnerability that has already been patched.',
+                  'An exploitable vulnerability with no available patch.',
+                  'A vulnerability with a CVSS score of zero.',
+                  'A vulnerability that only affects old hardware.',
+                ],
+                answer: 1,
+              },
+              {
+                q: "Why can't standard vulnerability scanners reliably detect unknown zero-day vulnerabilities?",
+                options: [
+                  'They cannot scan networks.',
+                  'They depend on databases of known vulnerabilities.',
+                  'They only scan Linux systems.',
+                  'They cannot identify software versions.',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'Which factor considers whether attackers can turn a vulnerability into a functional exploit?',
+                options: ['Asset Value', 'Weaponization', 'Availability', 'Confidentiality'],
+                answer: 1,
+              },
+              {
+                q: 'An organization discovers a high-scoring vulnerability on a completely isolated system. What should the analyst do?',
+                options: [
+                  'Automatically classify it as critical.',
+                  'Ignore the vulnerability permanently.',
+                  'Consider the isolated environment when evaluating its actual risk.',
+                  'Immediately disconnect every network device.',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'Which three categories are identified in the lesson as part of CVSS scoring?',
+                options: [
+                  'Prevention, Detection, Recovery',
+                  'Impact, Exploitability, Remediation',
+                  'Authentication, Authorization, Accounting',
+                  'Confidentiality, Encryption, Monitoring',
+                ],
+                answer: 1,
+              },
+            ],
+          },
+          {
+            type: 'remember',
+            items: [
+              'SCAP: standardizes vulnerability and configuration reporting.',
+              'OVAL = system information/machine state; ARF = reporting; XCCDF = benchmarks/checks.',
+              'CPE = platform/software; CVE = known vulnerability; CCE = configuration issue.',
+              'CVSS: severity score 0–10; vector string explains AV/AC/PR/UI/S/C/I/A.',
+              'False Positive = not there; False Negative = missed (dangerous).',
+              'Zero-day = exploitable, no available patch; scanners miss unknown zero-days.',
+              'Context matters: asset value, isolation, weaponization, exploitability, patches.',
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Exam priority',
+            tone: 'success',
+            text: 'Focus on SCAP standards (OVAL, ARF, XCCDF, CPE, CVE, CCE), CVSS metrics/vector strings, the four scan results, zero-day vulnerabilities, and contextual vulnerability prioritization.',
+          },
+        ],
+      },
+    ],
   },
   {
     id: 7,
