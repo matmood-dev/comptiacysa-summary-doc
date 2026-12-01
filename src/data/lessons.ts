@@ -2581,12 +2581,792 @@ export const lessons: Lesson[] = [
   },
   {
     id: 5,
-    slug: 'log-analysis',
-    title: 'Log Analysis & Alerting',
-    subtitle: 'Analyze logs and tune alerts to detect meaningful activity.',
-    status: 'coming',
-    minutes: 0,
-    sections: [],
+    slug: 'vulnerability-scanning',
+    title: 'Implementing Vulnerability Scanning Methods',
+    subtitle:
+      'Understand compliance frameworks, scanning methods, hardening baselines and the special considerations for operational technology.',
+    objective: '2.1',
+    status: 'available',
+    minutes: 30,
+    cheatSheet: [
+      'SCAN   Active interacts · Passive observes · Credentialed authenticates',
+      'FIND   Discovery = what devices · Fingerprint = what exactly',
+      'CODE   Static = no execution · Dynamic = running · Fuzz = malformed data',
+      'OT     ICS automates · SCADA multi-site · PLC uses Ladder Logic',
+    ],
+    sections: [
+      {
+        id: 'compliance-requirements',
+        title: 'Compliance Requirements',
+        blocks: [
+          {
+            type: 'pairs',
+            items: [
+              { term: 'Regulations', text: 'Legal requirements that organizations must follow.' },
+              { term: 'Standards', text: 'Detailed guidelines and best practices explaining how to meet requirements.' },
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'For example, FISMA is legislation that references NIST publications to help define security requirements.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Important Industry Organizations',
+          },
+          {
+            type: 'table',
+            headers: ['Organization', 'Purpose'],
+            rows: [
+              ['NIST', 'Publishes cybersecurity standards, guidance and best practices.'],
+              ['ISO', 'Publishes international standards, including the ISO 27000 family.'],
+              ['CIS', 'Develops security configuration benchmarks and Critical Security Controls.'],
+              ['OWASP', 'Improves web application security through tools, guides and research.'],
+              ['PCI SSC', 'Maintains PCI DSS payment card security requirements.'],
+              ['CSA', 'Maintains the STAR cloud security assessment registry.'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Important NIST publications: NIST SP 800-53 (Security and Privacy Controls) and FIPS 199 (Security Categorization of Federal Information and Information Systems).',
+          },
+          {
+            type: 'paragraph',
+            text: 'ISO 27000 family: ISO 27002 (security controls), ISO 27017/27018 (cloud security), ISO 27701 (personal data and privacy) and ISO 27001 (Information Security Management).',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'GDPR — General Data Protection Regulation',
+          },
+          {
+            type: 'paragraph',
+            text: 'Protects personal data relating to individuals in the European Union. It applies to organizations offering services to EU entities or collecting and analyzing data about people located in the EU, regardless of where the organization operates.',
+          },
+          {
+            type: 'steps',
+            items: [
+              'Lawfulness, fairness and transparency.',
+              'Purpose limitation.',
+              'Data minimization.',
+              'Accuracy.',
+              'Storage limitation.',
+              'Integrity and confidentiality.',
+              'Accountability.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'COPPA — Children’s Online Privacy Protection Act',
+          },
+          {
+            type: 'list',
+            items: [
+              'U.S. federal law.',
+              'Protects the privacy of children under 13.',
+              'Requires clear privacy policies.',
+              'Requires parental or guardian consent in applicable situations.',
+              'Restricts the use of children’s information for marketing.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'PCI DSS — Payment Card Industry Data Security Standard',
+          },
+          {
+            type: 'paragraph',
+            text: 'Protects credit and debit card information. It applies to organizations that handle, process or store cardholder data and is designed to prevent payment card fraud.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Install and maintain firewalls.',
+              'Avoid vendor-supplied default passwords.',
+              'Protect systems against malicious code.',
+              'Use and update antivirus software.',
+              'Maintain secure applications and data transmission.',
+              'Protect systems against unauthorized access.',
+              'Monitor and test networks.',
+              'Track system components.',
+              'Use strong password management.',
+              'Regularly assess compliance.',
+              'Maintain a compliance policy.',
+              'Maintain a compliance program with management authorization.',
+            ],
+          },
+          {
+            type: 'table',
+            headers: ['Phase', 'Meaning'],
+            rows: [
+              ['Assess', 'Identify current security risks and compliance gaps.'],
+              ['Plan', 'Develop timelines, milestones and responsibilities.'],
+              ['Execute', 'Implement the required security controls.'],
+              ['Maintain', 'Regularly review, test and document compliance.'],
+            ],
+          },
+          {
+            type: 'pairs',
+            items: [
+              { term: 'AoC', text: 'Attestation of Compliance — a document demonstrating PCI DSS compliance.' },
+              { term: 'QSA', text: 'Qualified Security Assessor — a person certified by PCI SSC to conduct PCI DSS audits.' },
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'CMMI — Capability Maturity Model Integration',
+          },
+          {
+            type: 'table',
+            headers: ['Level', 'Name', 'Description'],
+            rows: [
+              ['1', 'Initial', 'Processes do not exist; work is reactive.'],
+              ['2', 'Managed', 'Some processes are defined, but work is often reactive.'],
+              ['3', 'Defined', 'Most work follows established processes; proactive measures exist.'],
+              ['4', 'Quantitatively Managed', 'Processes are defined, measured and analyzed.'],
+              ['5', 'Optimizing', 'Processes are continuously measured, analyzed and improved.'],
+            ],
+          },
+          {
+            type: 'tip',
+            text: 'Level 1 is the least mature; Level 5 is the most mature.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'CSA STAR',
+          },
+          {
+            type: 'paragraph',
+            text: 'Security, Trust & Assurance Registry is maintained by the Cloud Security Alliance. It evaluates cloud service providers, measures security capabilities and privacy controls, and uses the Cloud Controls Matrix (CCM).',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'OWASP',
+          },
+          {
+            type: 'paragraph',
+            text: 'The Open Web Application Security Project is a nonprofit dedicated to improving software and web application security. It provides free tools, testing guides, training, research and open-source resources.',
+          },
+          {
+            type: 'table',
+            headers: ['Tool/Project', 'Purpose'],
+            rows: [
+              ['OWASP Top 10', 'Lists and prioritizes major web application security risks.'],
+              ['OWASP ZAP', 'Web application security testing tool.'],
+              ['ESAPI', 'Application security framework.'],
+              ['ModSecurity', 'Web Application Firewall (WAF).'],
+              ['Parse Open', 'Parses and extracts structured data.'],
+              ['OCAP', 'Helps assess risks related to cryptography.'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'OWASP Top 10 (2021): broken access control; cryptographic failures; injection; insecure design; security misconfiguration; vulnerable and outdated components; identification and authentication failures; software and data integrity failures; security logging and monitoring failures; and server-side request forgery (SSRF).',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'CIS Benchmarks',
+          },
+          {
+            type: 'paragraph',
+            text: 'Security configuration best practices developed by security experts. They help organizations secure operating systems and applications, configure devices correctly, improve system security, reduce vulnerabilities and establish secure configuration baselines. They are continuously updated and considered living documents. CIS also publishes Critical Security Controls.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'DISA STIGs',
+          },
+          {
+            type: 'paragraph',
+            text: 'A Security Technical Implementation Guide is published under the U.S. Department of Defense through DISA. It provides secure configuration guidance and helps organizations identify and fix configuration weaknesses.',
+          },
+          {
+            type: 'table',
+            headers: ['Category', 'Severity'],
+            rows: [
+              ['Category I', 'Most severe; can immediately cause loss of confidentiality, integrity or availability.'],
+              ['Category II', 'Serious vulnerabilities that can lead to Category I risks.'],
+              ['Category III', 'Lower-severity weaknesses that degrade security controls.'],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'scanning-methods',
+        title: 'Vulnerability Scanning Methods',
+        blocks: [
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Internal vs. External Scanning',
+          },
+          {
+            type: 'table',
+            headers: ['External Scan', 'Internal Scan'],
+            rows: [
+              ['Views systems from outside the network.', 'Views systems from inside the network.'],
+              ['Focuses on Internet-facing systems.', 'Focuses on internal systems and threats.'],
+              ['Vulnerabilities should be addressed quickly.', 'Allows more detailed testing and evaluation.'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Both are important for layered security.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Credentialed vs. Noncredentialed Scans',
+          },
+          {
+            type: 'definition',
+            term: 'Credentialed scanning',
+            text: 'Authenticates to the target device, providing more comprehensive information. It can enumerate installed software, file systems, configurations and accounts, but requires careful protection of credentials.',
+          },
+          {
+            type: 'definition',
+            term: 'Noncredentialed scanning',
+            text: 'Does not authenticate to the target. It is simpler to implement, usually has lower impact and shows vulnerabilities discoverable without authentication.',
+          },
+          {
+            type: 'callout',
+            title: 'Important',
+            tone: 'warning',
+            text: 'Do not use highly privileged accounts such as root or Domain Administrator for vulnerability scanning. Use purpose-specific accounts with only the necessary permissions.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Agent-Based vs. Agentless Scanning',
+          },
+          {
+            type: 'table',
+            headers: ['Agent-Based', 'Agentless'],
+            rows: [
+              ['Installs software on endpoints.', 'Does not require endpoint agents.'],
+              ['Collects information through installed agents.', 'Uses protocols such as SSH, WMI or SNMP.'],
+              ['Can provide better host configuration data.', 'Often simpler to deploy.'],
+              ['Simplifies communication across firewalls.', 'Firewall restrictions can complicate scanning.'],
+              ['Requires agent deployment and maintenance.', 'No agent installation required.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Active vs. Passive Scanning',
+          },
+          {
+            type: 'definition',
+            term: 'Active scanning',
+            text: 'Directly interacts with a device or application, sending probes or requests to identify vulnerabilities. Examples include vulnerability scanners, port enumeration, banner grabbing, Burp Suite and OWASP ZAP.',
+          },
+          {
+            type: 'definition',
+            term: 'Passive scanning',
+            text: 'Identifies vulnerabilities without directly interacting with the target. It inspects existing network traffic, such as a packet capture, and can identify insecure protocols, cleartext credentials, weak encryption and DNS query information.',
+          },
+          {
+            type: 'tip',
+            text: 'Active = directly interacts. Passive = observes existing traffic.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Mapping and Enumeration',
+          },
+          {
+            type: 'definition',
+            term: 'Scope',
+            text: 'Defines the IP addresses, hosts or subnets included in a scan. Large networks can be divided into smaller scanning jobs to reduce performance impact.',
+          },
+          {
+            type: 'definition',
+            term: 'Map / discovery scan',
+            text: 'Identifies devices connected to a network. It helps locate unauthorized or rogue devices and can identify improperly configured devices.',
+          },
+          {
+            type: 'definition',
+            term: 'Device fingerprinting',
+            text: 'Identifies detailed information about a specific device: its purpose, vendor, software versions, configuration and vulnerabilities.',
+          },
+          {
+            type: 'tip',
+            text: 'Discovery scan = what devices are connected? Fingerprinting = what exactly is this device?',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Static Analysis vs. Dynamic Analysis',
+          },
+          {
+            type: 'table',
+            headers: ['Static Analysis', 'Dynamic Analysis'],
+            rows: [
+              ['Examines source code or configuration without running the application.', 'Examines a running system or application.'],
+              ['Can involve manual code inspection.', 'Can involve vulnerability scanning and penetration testing.'],
+              ['Finds insecure programming logic.', 'Observes application behavior during execution.'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Static analysis can also involve reviewing source code, network diagrams, data flow diagrams and configuration files.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Fail-safe principle: if a security check fails, the system should default to limited access rather than privileged access.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Fuzzing',
+          },
+          {
+            type: 'definition',
+            term: 'Fuzzing',
+            text: 'A testing method that deliberately sends malformed or unexpected data to an application to identify weaknesses. A fuzzer is the tool that automatically generates and injects the data.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Examples include very large numbers, negative numbers, zero values, unexpected URLs, SQL commands and unusual character or binary sequences.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Reverse Engineering',
+          },
+          {
+            type: 'paragraph',
+            text: 'Involves deconstructing software or hardware to understand how it works. It can reveal source code, programming languages, developer comments, variable names and types, system and web calls, and hidden functionality. Analysts use it to investigate malware; attackers may use it to find vulnerabilities in software patches.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Compliance Scanning',
+          },
+          {
+            type: 'paragraph',
+            text: 'Compliance scans compare system configurations against required security frameworks or templates: PCI DSS compliance scans, CIS benchmark assessments and DISA STIG compliance checks.',
+          },
+        ],
+      },
+      {
+        id: 'hardening-baselines',
+        title: 'Device Hardening & Configuration Baselines',
+        blocks: [
+          {
+            type: 'definition',
+            term: 'System hardening',
+            text: 'Configuring an operating system or application securely to reduce its attack surface.',
+          },
+          {
+            type: 'table',
+            headers: ['Area', 'Recommended Action'],
+            rows: [
+              ['Network interfaces', 'Disable interfaces that are not required.'],
+              ['Services', 'Disable unnecessary services.'],
+              ['Ports', 'Block or disable unnecessary application ports.'],
+              ['Storage', 'Use disk encryption to protect data at rest.'],
+              ['Accounts', 'Disable or remove unused accounts.'],
+              ['Permissions', 'Apply restrictive access permissions.'],
+              ['Software', 'Keep systems updated and patched.'],
+              ['Hardware', 'Remove unsupported or End-of-Life equipment.'],
+            ],
+          },
+          {
+            type: 'definition',
+            term: 'EoL / EoS',
+            text: 'End of Life / End of Support — software or hardware that no longer receives vendor security updates or support.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Configuration Baselines',
+          },
+          {
+            type: 'definition',
+            term: 'Configuration baseline',
+            text: 'Defines the minimum security requirements for a device, operating system or application. It acts as a measuring stick for secure configuration.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Examples: CIS Benchmarks, DoD STIGs and vendor security templates. Baselines help identify disabled security controls, unauthorized configuration changes, missing security settings and noncompliance.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'CIS Critical Security Controls',
+          },
+          {
+            type: 'paragraph',
+            text: 'The 18 CIS Critical Security Controls include inventory and control of enterprise and software assets, data protection, secure configuration, account and access control management, continuous vulnerability management, audit log management, malware defenses, network monitoring and defense, incident response management and penetration testing.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'STIG Vulnerability Categories',
+          },
+          {
+            type: 'list',
+            items: [
+              'Category I: most dangerous.',
+              'Category II: serious.',
+              'Category III: lower severity.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'scanning-considerations',
+        title: 'Special Scanning Considerations',
+        blocks: [
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Network Segmentation',
+          },
+          {
+            type: 'paragraph',
+            text: 'Networks are divided into separate zones using VLANs and IP subnets. When scanning segmented networks:',
+          },
+          {
+            type: 'list',
+            items: [
+              'The scanner must be able to communicate with the required subnets.',
+              'Firewalls may block scanner communication.',
+              'Multiple scanner nodes can be deployed in different segments.',
+              'Agent-based scanners must communicate with their management server.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Performance Considerations',
+          },
+          {
+            type: 'table',
+            headers: ['Consideration', 'Explanation'],
+            rows: [
+              ['Operating system identification', 'Identify the target OS to apply the correct scan.'],
+              ['Scanning interval', 'Scan regularly to detect new vulnerabilities.'],
+              ['Scan speed', 'Scan speed can affect accuracy and performance.'],
+              ['Vulnerability database', 'Keep the database comprehensive and updated.'],
+              ['Scanning type', 'Different scan types have different performance impacts.'],
+              ['Authentication', 'Authenticated scans are more comprehensive but can have greater host impact.'],
+              ['False positives', 'Identify and manage incorrect findings.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Vulnerability Scan Scheduling',
+          },
+          {
+            type: 'paragraph',
+            text: 'Scans should be scheduled regularly to identify newly discovered vulnerabilities, verify installed patches, detect misconfigurations, identify unauthorized changes and maintain regulatory compliance.',
+          },
+          {
+            type: 'callout',
+            title: 'Important',
+            tone: 'warning',
+            text: 'Vulnerability scanning should follow standard change management procedures because scans can affect system performance or cause services to crash.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'IPS, IDS and Firewall Considerations',
+          },
+          {
+            type: 'paragraph',
+            text: 'Security systems may interfere with vulnerability scanning: firewalls may block scanner communication, IDS/IPS may identify scanning activity as suspicious, antimalware may block scanning agents, agentless scans may be blocked, and scanning can overload appliances and generate excessive logs.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Possible solutions: configure appropriate exclusions, allow required communication ports, deploy additional scanner nodes inside protected segments, and ensure scanners can access URLs required for updates.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Data Sensitivity Levels',
+          },
+          {
+            type: 'definition',
+            term: 'Data inventory (data map)',
+            text: 'Identifies and tracks organizational data assets, describing what the data contains, where it is stored, its classification and its sensitivity.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Examples include intellectual property, customer information and confidential business data.',
+          },
+        ],
+      },
+      {
+        id: 'operational-technology',
+        title: 'Operational Technology (OT)',
+        blocks: [
+          {
+            type: 'definition',
+            term: 'OT — Operational Technology',
+            text: 'Hardware and software used to monitor and control physical devices, processes and events.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Examples include Industrial Control Systems, robotics, sensors, Programmable Logic Controllers and SCADA systems.',
+          },
+          {
+            type: 'callout',
+            title: 'Important OT security concern',
+            tone: 'warning',
+            text: 'OT systems prioritize availability and often operate specialized equipment. A failure or breach can cause real-world consequences, including environmental disasters, explosions, injuries or loss of life.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Industrial Control Systems (ICS)',
+          },
+          {
+            type: 'definition',
+            term: 'ICS',
+            text: 'Automates industrial workflows and processes, used in power and water suppliers, healthcare, telecommunications and national security services.',
+          },
+          {
+            type: 'paragraph',
+            text: 'An ICS managing automation within a single site is generally called a Distributed Control System (DCS).',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Important ICS Components',
+          },
+          {
+            type: 'table',
+            headers: ['Component', 'Purpose'],
+            rows: [
+              ['PLC', 'Controls machinery and performs automated actions.'],
+              ['HMI', 'Human-machine interface used to monitor and control PLCs.'],
+              ['Actuators', 'Operate physical components such as valves and motors.'],
+              ['Sensors', 'Monitor physical conditions such as temperature.'],
+              ['Control server', 'Governs the process automation system.'],
+              ['Data historian', 'Database containing information generated by the control loop.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'SCADA',
+          },
+          {
+            type: 'definition',
+            term: 'SCADA — Supervisory Control and Data Acquisition',
+            text: 'Used in large-scale, multiple-site ICS environments. It replaces the control server, collects data from and manages industrial field devices, and commonly uses WAN communication including cellular and satellite connections.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'PLC',
+          },
+          {
+            type: 'definition',
+            term: 'PLC — Programmable Logic Controller',
+            text: 'A digital computer used in industrial environments to automate assembly lines, robotics and field operations. It connects sensors and physical devices to digital control systems and uses a sequential control language called Ladder Logic.',
+          },
+          {
+            type: 'tip',
+            text: 'OT = technology controlling physical processes. ICS = industrial automation. SCADA = supervisory control across multiple sites. PLC = controller using Ladder Logic. HMI = human interface to equipment.',
+          },
+        ],
+      },
+      {
+        id: 'practice-questions',
+        title: 'Practice Questions',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Work through the questions without looking at the notes. Pick an answer to check it instantly.',
+          },
+          {
+            type: 'quiz',
+            questions: [
+              {
+                q: 'Which organization publishes cybersecurity standards such as SP 800-53?',
+                options: ['OWASP', 'NIST', 'PCI SSC', 'CSA'],
+                answer: 1,
+              },
+              {
+                q: 'Which organization is responsible for the OWASP Top 10?',
+                options: ['CIS', 'ISO', 'OWASP', 'DISA'],
+                answer: 2,
+              },
+              {
+                q: 'What is the primary purpose of CIS Benchmarks?',
+                options: [
+                  'Identify phishing emails.',
+                  'Provide secure configuration best practices.',
+                  'Manage employee salaries.',
+                  'Monitor physical building access.',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'Which regulation protects the privacy of children under 13?',
+                options: ['GDPR', 'PCI DSS', 'COPPA', 'FISMA'],
+                answer: 2,
+              },
+              {
+                q: "What document demonstrates an organization's compliance with PCI DSS?",
+                options: ['AoC', 'SLA', 'SOW', 'NDA'],
+                answer: 0,
+              },
+              {
+                q: 'Which CMMI maturity level represents continuously improving processes?',
+                options: ['Level 1', 'Level 2', 'Level 3', 'Level 5'],
+                answer: 3,
+              },
+              {
+                q: 'Which OWASP tool is a Web Application Firewall?',
+                options: ['ModSecurity', 'Nessus', 'CIS CAT', 'OpenVAS'],
+                answer: 0,
+              },
+              {
+                q: 'What is the main difference between an internal and external vulnerability scan?',
+                options: [
+                  'Internal scans only examine applications.',
+                  'External scans examine systems from outside the network, while internal scans examine them from inside.',
+                  'External scans require credentials, while internal scans never do.',
+                  'They are exactly the same.',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'Which type of scan provides the most comprehensive evaluation of a device by authenticating to it?',
+                options: ['Passive scan', 'Noncredentialed scan', 'Credentialed scan', 'Discovery scan'],
+                answer: 2,
+              },
+              {
+                q: 'Which scanning method directly interacts with a target device or application?',
+                options: ['Passive scanning', 'Active scanning', 'Static analysis', 'Data mapping'],
+                answer: 1,
+              },
+              {
+                q: 'What is the primary purpose of a discovery scan?',
+                options: [
+                  'Identify devices connected to a network.',
+                  'Analyze source code.',
+                  'Encrypt network traffic.',
+                  'Identify employee passwords.',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'What does device fingerprinting identify?',
+                options: [
+                  "Only the device's IP address.",
+                  'Detailed information about a device, including vendor, purpose and software versions.',
+                  'The physical location of every employee.',
+                  'Only open firewall ports.',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'Which technique examines source code without executing the application?',
+                options: ['Dynamic analysis', 'Fuzzing', 'Static analysis', 'Reverse engineering'],
+                answer: 2,
+              },
+              {
+                q: 'What is fuzzing?',
+                options: [
+                  'Encrypting application data.',
+                  'Injecting malformed or unexpected data to identify application weaknesses.',
+                  'Monitoring employee activity.',
+                  'Blocking network ports.',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'What is the main purpose of reverse engineering?',
+                options: [
+                  'Deconstruct software or hardware to understand how it works.',
+                  'Automatically patch operating systems.',
+                  'Monitor network bandwidth.',
+                  'Create configuration baselines.',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'What does system hardening aim to achieve?',
+                options: [
+                  'Increase the number of running services.',
+                  'Reduce the attack surface through secure configuration.',
+                  'Disable all security controls.',
+                  'Increase the number of user accounts.',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'What is a configuration baseline?',
+                options: [
+                  'A list of minimum security configuration requirements.',
+                  'A list of employee contact details.',
+                  'A collection of malware signatures.',
+                  'A network traffic report.',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'Which DISA STIG category represents the most severe vulnerabilities?',
+                options: ['Category I', 'Category II', 'Category III', 'Category IV'],
+                answer: 0,
+              },
+              {
+                q: 'Why must vulnerability scans be carefully scheduled?',
+                options: [
+                  'Scans can affect system performance or cause services to crash.',
+                  'Scans permanently disable firewalls.',
+                  'Scans always delete user accounts.',
+                  'Scans cannot run during business hours.',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'Which technology uses Ladder Logic to automate machinery in industrial environments?',
+                options: ['SCADA', 'HMI', 'PLC', 'DLP'],
+                answer: 2,
+              },
+            ],
+          },
+          {
+            type: 'remember',
+            items: [
+              'Active vs. Passive: direct interaction vs. observing existing traffic.',
+              'Credentialed vs. Noncredentialed: authenticated scan vs. unauthenticated scan.',
+              'Agent-based vs. Agentless: installed endpoint software vs. remote scanning.',
+              'Internal vs. External: inside network vs. outside network.',
+              'Discovery vs. Fingerprinting: find devices vs. identify device details.',
+              'Static vs. Dynamic: examine without execution vs. examine while running.',
+              'Fuzzing: inject malformed data.',
+              'Hardening: reduce attack surface.',
+              'CIS Benchmarks: secure configuration best practices.',
+              'STIG: DoD security configuration guidance.',
+              'OT: technology controlling physical processes.',
+              'ICS: industrial automation system.',
+              'SCADA: supervisory control across multiple sites.',
+              'PLC: controls industrial machinery using Ladder Logic.',
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Most important exam areas',
+            tone: 'success',
+            text: 'Active vs. passive scanning, credentialed vs. noncredentialed scans, agent-based vs. agentless scanning, static vs. dynamic analysis, CIS vs. STIG, PCI DSS, and the OT/ICS/SCADA/PLC distinctions.',
+          },
+        ],
+      },
+    ],
   },
   {
     id: 6,
