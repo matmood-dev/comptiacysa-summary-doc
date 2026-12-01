@@ -1,6 +1,6 @@
 # CySA+ Study — Companion Guide
 
-A small documentation-style web app for studying CompTIA CySA+. It ships with all 14 lessons in the sidebar; Lesson 1 (Objective 2.5) and Lesson 2 (Objective 1.4) are fully written out, and the remaining 12 are placeholders ready for your summaries.
+A small documentation-style web app for studying CompTIA CySA+. It ships with all 14 lessons in the sidebar; Lessons 1–3 (Objectives 2.5, 1.4 and 1.1) are fully written out, and the remaining 11 are placeholders ready for your summaries.
 
 Built with React + TypeScript + Vite. No backend or database — content lives in one TypeScript file.
 

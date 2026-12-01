@@ -4,8 +4,10 @@ export interface QuizQuestion {
   q: string
   /** Answer choices, shown in order as A, B, C, D… */
   options: string[]
-  /** Zero-based index of the correct option. */
+  /** Zero-based index of the correct option (single-answer questions). */
   answer: number
+  /** For "select all that apply" questions, the indexes of every correct option. */
+  answers?: number[]
 }
 
 export type Block =

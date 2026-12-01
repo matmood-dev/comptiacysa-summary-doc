@@ -1454,12 +1454,656 @@ export const lessons: Lesson[] = [
   },
   {
     id: 3,
-    slug: 'vulnerability-scanning',
-    title: 'Vulnerability Scanning & Assessment',
-    subtitle: 'Run, interpret and validate vulnerability scans.',
-    status: 'coming',
-    minutes: 0,
-    sections: [],
+    slug: 'system-network-architecture',
+    title: 'Important System and Network Architecture Concepts',
+    subtitle:
+      'Explore hardening, virtualization, cloud and software-defined networks, identity and access management, and the tools that keep operations visible.',
+    objective: '1.1',
+    status: 'available',
+    minutes: 26,
+    cheatSheet: [
+      'HARDEN     Reduce attack surface · STIGs · CIS Benchmarks',
+      'ARCH       Type I on hardware · Containers share kernel · SDN control plane',
+      'IAM        Know · Have · Are · SSO needs MFA · SAML uses XML · CASB',
+      'VISIBILITY DLP · PKI · SSL inspection · Syslog 0 = most severe',
+    ],
+    sections: [
+      {
+        id: 'system-network-architecture',
+        title: 'System & Network Architecture',
+        blocks: [
+          {
+            type: 'definition',
+            term: 'System hardening',
+            text: 'Improves security by reducing a system’s attack surface.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Common hardening practices:',
+          },
+          {
+            type: 'list',
+            items: [
+              'Disable unnecessary services.',
+              'Limit user privileges.',
+              'Apply operating system patches.',
+              'Restrict access to sensitive files and configurations.',
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Two hardening references',
+            tone: 'info',
+            text: 'DoD STIGs and CIS Benchmarks provide recommended secure configuration settings.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Windows Registry',
+          },
+          {
+            type: 'paragraph',
+            text: 'The Windows Registry stores operating system, hardware and application configuration information.',
+          },
+          {
+            type: 'table',
+            headers: ['Registry key', 'Purpose'],
+            rows: [
+              ['HKLM (HKEY_LOCAL_MACHINE)', 'System-wide settings'],
+              ['HKEY_USERS', 'Settings for individual user profiles'],
+              ['HKEY_CURRENT_USER', 'Settings for the currently logged-in user'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Important registry files:',
+          },
+          {
+            type: 'table',
+            headers: ['File', 'Purpose'],
+            rows: [
+              ['SAM', 'Stores local account usernames'],
+              ['SECURITY', 'Linked to the security database of the logged-on domain'],
+              ['SOFTWARE', 'Software and Windows settings'],
+              ['SYSTEM', 'Driver and file system settings'],
+              ['DEFAULT', 'LocalSystem account profile settings'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Linux Configuration Files',
+          },
+          {
+            type: 'paragraph',
+            text: 'Unlike Windows, Linux does not use a central registry database. Configuration files are usually stored under /etc; other common locations include /usr, /opt and /var.',
+          },
+          {
+            type: 'table',
+            headers: ['Format', 'Description'],
+            rows: [
+              ['INI', 'Uses key-value pairs with ='],
+              ['XML', 'Uses tags similar to HTML'],
+              ['YAML', 'Uses : and indentation'],
+              ['JSON', 'Uses {} and []'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Virtualization and Containers',
+          },
+          {
+            type: 'definition',
+            term: 'Virtualization',
+            text: 'Allows multiple virtual machines (VMs) to run on one physical server using a hypervisor.',
+          },
+          {
+            type: 'pairs',
+            items: [
+              { term: 'Type I hypervisor', text: 'Runs directly on physical hardware; common in enterprise environments.' },
+              { term: 'Type II hypervisor', text: 'Runs as an application on an existing operating system; common in test labs.' },
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Containers share the host operating system’s kernel, isolate applications and their resources, and do not require a hypervisor. Docker is a common example.',
+          },
+          {
+            type: 'definition',
+            term: 'Application virtualization',
+            text: 'Applications run on a server but appear to users as if they are running locally.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Cloud Deployment Models',
+          },
+          {
+            type: 'table',
+            headers: ['Model', 'Description'],
+            rows: [
+              ['Public cloud', 'Hosted by a third-party provider and accessed over the internet'],
+              ['Private cloud', 'Built and managed by an organization using its own infrastructure'],
+              ['Hybrid cloud', 'Combines public and private cloud resources'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Hybrid cloud lets organizations keep sensitive data in private infrastructure while using public cloud resources for scalability.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Serverless Computing',
+          },
+          {
+            type: 'paragraph',
+            text: 'Serverless computing runs applications using cloud-hosted functions and microservices rather than requiring organizations to manage their own servers.',
+          },
+          {
+            type: 'list',
+            items: [
+              'The provider manages the underlying infrastructure.',
+              'Billing is generally based on execution time.',
+              'Containers can be created to execute code and then destroyed.',
+              'Organizations depend heavily on the service provider.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Network Segmentation and SDN',
+          },
+          {
+            type: 'definition',
+            term: 'Network segmentation',
+            text: 'Divides a large network into smaller networks to improve security and performance and limit the spread of malicious traffic.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Physical: separate switches, routers and cabling.',
+              'Virtual: software creates isolated virtual networks.',
+              'Logical: uses VLANs to divide a network logically.',
+            ],
+          },
+          {
+            type: 'definition',
+            term: 'Software-Defined Networking (SDN)',
+            text: 'Uses centralized software control to manage network traffic and devices.',
+          },
+          {
+            type: 'table',
+            headers: ['Plane', 'Responsibility'],
+            rows: [
+              ['Control plane', 'Makes decisions about traffic routing and security'],
+              ['Data plane', 'Handles actual traffic switching and routing'],
+              ['Management plane', 'Monitors network status and traffic conditions'],
+            ],
+          },
+          {
+            type: 'pairs',
+            items: [
+              { term: 'Northbound API', text: 'Connects SDN applications to the controller.' },
+              { term: 'Southbound API', text: 'Connects the controller to network devices.' },
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Zero Trust and SASE',
+          },
+          {
+            type: 'paragraph',
+            text: 'Zero Trust Architecture (ZTA) assumes nothing should automatically be trusted.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Continuously verifies and authorizes access.',
+              'Requires authentication of users, devices and applications.',
+              'Grants only the access necessary to do the task.',
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Trends driving Zero Trust: cloud adoption, remote work, mobile devices, outsourcing and contracting, and wireless networks.',
+          },
+          {
+            type: 'definition',
+            term: 'SASE (Secure Access Service Edge)',
+            text: 'Combines networking and security services into a cloud-delivered service that provides secure access regardless of user location.',
+          },
+          {
+            type: 'paragraph',
+            text: 'SASE integrates services such as IAM, secure web gateways and Zero Trust network access.',
+          },
+        ],
+      },
+      {
+        id: 'iam',
+        title: 'Identity & Access Management (IAM)',
+        blocks: [
+          {
+            type: 'definition',
+            term: 'IAM',
+            text: 'Ensures that the right people have access to the right resources at the right time.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Authentication Factors',
+          },
+          {
+            type: 'table',
+            headers: ['Factor', 'Meaning', 'Example'],
+            rows: [
+              ['Something you know', 'Knowledge', 'Password or PIN'],
+              ['Something you have', 'Possession', 'Smart card or token'],
+              ['Something you are', 'Biometrics', 'Fingerprint or facial recognition'],
+            ],
+          },
+          {
+            type: 'pairs',
+            items: [
+              { term: 'MFA', text: 'Multifactor Authentication uses at least two different authentication factors.' },
+              { term: '2FA', text: 'Uses two authentication factors.' },
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Two-Step Verification',
+          },
+          {
+            type: 'paragraph',
+            text: 'A temporary code is sent through another channel, such as SMS, phone call, push notification or email.',
+          },
+          {
+            type: 'definition',
+            term: 'In-band authentication',
+            text: 'Authentication takes place through the same system requesting authentication.',
+          },
+          {
+            type: 'definition',
+            term: 'Passwordless authentication',
+            text: 'Allows users to authenticate without entering a password, using biometrics or one-time codes.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Single Sign-On (SSO)',
+          },
+          {
+            type: 'definition',
+            term: 'SSO',
+            text: 'Allows users to access multiple systems and applications using one set of credentials.',
+          },
+          {
+            type: 'tip',
+            text: 'Main SSO risk: if credentials are compromised, attackers may gain access to multiple resources. Combine SSO with MFA.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Privileged Access Management (PAM)',
+          },
+          {
+            type: 'paragraph',
+            text: 'PAM controls, secures, monitors and audits privileged accounts. It can:',
+          },
+          {
+            type: 'list',
+            items: [
+              'Store privileged credentials securely.',
+              'Require additional authentication.',
+              'Track who accesses privileged credentials.',
+              'Log privileged account activity.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Federation and Trust Methods',
+          },
+          {
+            type: 'definition',
+            term: 'Federation',
+            text: 'Allows an organization to trust identities managed by another network or organization.',
+          },
+          {
+            type: 'table',
+            headers: ['Technology', 'Purpose'],
+            rows: [
+              ['OpenID', 'Allows users to authenticate through a participating identity provider'],
+              ['SAML', 'Exchanges authentication and authorization information using XML'],
+              ['Shibboleth', 'Federated identity method based on SAML, often used by universities'],
+              ['Transitive trust', 'If A trusts B and B trusts C, then A trusts C'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Cloud Access Security Broker (CASB)',
+          },
+          {
+            type: 'definition',
+            term: 'CASB',
+            text: 'Software that mediates and manages access to cloud services.',
+          },
+          {
+            type: 'paragraph',
+            text: 'CASB functions include enforcing access controls, scanning for malware, monitoring user activity, preventing unauthorized cloud access and helping prevent data exfiltration.',
+          },
+          {
+            type: 'table',
+            headers: ['Method', 'Description'],
+            rows: [
+              ['Forward proxy', 'Positioned at the client network edge'],
+              ['Reverse proxy', 'Positioned at the cloud network edge'],
+              ['API-based', 'Uses cloud service APIs to enforce security policies'],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'operational-visibility',
+        title: 'Maintaining Operational Visibility',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Operational visibility helps security teams identify, contain and protect organizational data, and detect unauthorized access.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Data Loss Prevention (DLP)',
+          },
+          {
+            type: 'definition',
+            term: 'DLP',
+            text: 'Discovers and classifies data, then enforces policies to prevent unauthorized viewing or transfer.',
+          },
+          {
+            type: 'table',
+            headers: ['Component', 'Purpose'],
+            rows: [
+              ['Policy Server', 'Configures policies and records incidents'],
+              ['Endpoint Agents', 'Enforce policies on client computers'],
+              ['Network Agents', 'Scan network communications'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'DLP can prevent sensitive data from being transferred through USB devices, email, instant messaging, social media, printing and Remote Desktop Protocol (RDP).',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'DLP Remediation Methods',
+          },
+          {
+            type: 'table',
+            headers: ['Method', 'Meaning'],
+            rows: [
+              ['Alert only', 'Allows the action but records and reports the incident'],
+              ['Block', 'Prevents the action but keeps the original file accessible'],
+              ['Quarantine', 'Denies access to the original file'],
+              ['Tombstone', 'Quarantines the original file and replaces it with a notice explaining the violation'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Important Data Types',
+          },
+          {
+            type: 'table',
+            headers: ['Data type', 'Meaning'],
+            rows: [
+              ['PII', 'Personally Identifiable Information; identifies an individual'],
+              ['Sensitive PII', 'More sensitive personal information requiring stricter protection'],
+              ['PHI', 'Protected Health Information'],
+              ['PIFI', 'Personal Identifiable Financial Information'],
+              ['CHD', 'Cardholder Data, such as card number, expiration date and CVV'],
+              ['IP', 'Intellectual Property, such as patents, copyrights and trade secrets'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Public Key Infrastructure (PKI)',
+          },
+          {
+            type: 'paragraph',
+            text: 'PKI provides tools for public and private key management, digital signatures, authentication, integrity checks and non-repudiation. Digital certificates are issued by trusted Certificate Authorities (CAs) and are essential to HTTPS communication.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'SSL Inspection',
+          },
+          {
+            type: 'paragraph',
+            text: 'SSL inspection examines encrypted HTTPS traffic by:',
+          },
+          {
+            type: 'steps',
+            items: [
+              'Intercepting encrypted traffic.',
+              'Decrypting it.',
+              'Inspecting it for threats.',
+              'Re-encrypting and forwarding it.',
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'It helps detect threats hidden inside encrypted traffic and identify invalid certificates.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Logging Concepts',
+          },
+          {
+            type: 'definition',
+            term: 'Log ingestion',
+            text: 'Collecting logs from multiple systems and storing them centrally for analysis.',
+          },
+          {
+            type: 'definition',
+            term: 'Time synchronization',
+            text: 'Ensures systems have accurate time using sources such as NTP, atomic clocks or GPS. This helps establish the correct order of events.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Common logging levels:',
+          },
+          {
+            type: 'table',
+            headers: ['Level', 'Meaning'],
+            rows: [
+              ['DEBUG', 'Debugging information'],
+              ['INFO', 'Informational messages'],
+              ['WARNING', 'Potential problem'],
+              ['ERROR', 'Serious problem'],
+              ['CRITICAL', 'Critical problem'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Syslog severity levels range from 0 to 7: 0 Emergency, 1 Alert, 2 Critical, 3 Error, 4 Warning, 5 Notice, 6 Informational and 7 Debug.',
+          },
+          {
+            type: 'tip',
+            text: 'Remember: 0 is the most severe; 7 is the least severe.',
+          },
+        ],
+      },
+      {
+        id: 'practice-questions',
+        title: 'Practice Questions',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Work through the questions without looking at the notes. Pick an answer to check it instantly — some questions allow more than one choice.',
+          },
+          {
+            type: 'quiz',
+            questions: [
+              {
+                q: 'What is the primary purpose of system hardening?',
+                options: [
+                  'Increasing application functionality',
+                  'Removing user authentication',
+                  'Increasing network bandwidth',
+                  'Reducing the attack surface',
+                ],
+                answer: 3,
+              },
+              {
+                q: 'Where are Linux configuration files generally located?',
+                options: ['/var', '/bin', '/etc', '/tmp'],
+                answer: 2,
+              },
+              {
+                q: 'Which Windows Registry key governs system-wide settings?',
+                options: [
+                  'HKEY_CURRENT_USER',
+                  'HKEY_USERS',
+                  'HKEY_LOCAL_MACHINE',
+                  'NTUSER.DAT',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'A company wants a hypervisor that runs directly on physical server hardware. Which type should it use?',
+                options: ['Type II', 'Container virtualization', 'Application virtualization', 'Type I'],
+                answer: 3,
+              },
+              {
+                q: 'What is a key difference between containers and virtual machines?',
+                options: [
+                  'Containers require separate physical servers',
+                  'Containers share the host operating system kernel',
+                  'Containers require a separate hypervisor for every application',
+                  'Containers always run different guest operating systems',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'An organization keeps sensitive data in its private cloud but uses public cloud resources for nonsensitive workloads. Which deployment model is this?',
+                options: ['Hybrid cloud', 'Private cloud', 'Public cloud', 'Serverless cloud'],
+                answer: 0,
+              },
+              {
+                q: 'In an SDN architecture, which plane makes decisions about traffic prioritization, security and switching?',
+                options: ['Application plane', 'Control plane', 'Data plane', 'Management plane'],
+                answer: 1,
+              },
+              {
+                q: "Zero Trust assumes that users and devices inside an organization's network can automatically be trusted.",
+                options: ['True', 'False'],
+                answer: 1,
+              },
+              {
+                q: 'Which SDN API connects the controller to network appliances and devices?',
+                options: ['Northbound API', 'Public API', 'Management API', 'Southbound API'],
+                answer: 3,
+              },
+              {
+                q: 'Which authentication factor does a fingerprint represent?',
+                options: ['Something you have', 'Something you know', 'Something you are', 'Something you access'],
+                answer: 2,
+              },
+              {
+                q: 'What is the main purpose of Privileged Access Management (PAM)?',
+                options: [
+                  'Managing network traffic routes',
+                  'Managing public cloud billing',
+                  'Replacing all user passwords with biometrics',
+                  'Controlling and monitoring privileged identities',
+                ],
+                answer: 3,
+              },
+              {
+                q: 'Which technology uses XML to exchange identity assertions in federated authentication?',
+                options: ['OpenID', 'SAML', 'CASB', 'Shibboleth'],
+                answer: 1,
+              },
+              {
+                q: 'A company wants to mediate employee access to cloud services, monitor activity and scan for malware. Which solution is designed for this?',
+                options: ['DLP', 'CASB', 'PAM', 'PKI'],
+                answer: 1,
+              },
+              {
+                q: 'Which of the following are valid CASB implementation methods? Select every correct answer.',
+                options: [
+                  'Forward proxy',
+                  'API-based',
+                  'Reverse proxy',
+                  'Physical segmentation',
+                ],
+                answer: 0,
+                answers: [0, 1, 2],
+              },
+              {
+                q: 'Which DLP remediation method denies users access to the original file, potentially by encrypting or moving it?',
+                options: ['Block', 'Alert only', 'Quarantine', 'Tombstone'],
+                answer: 2,
+              },
+              {
+                q: "Which data classification refers to information about an individual's past, present or future health and related payments?",
+                options: ['CHD', 'PII', 'IP', 'PHI'],
+                answer: 3,
+              },
+              {
+                q: 'What is the main purpose of SSL inspection?',
+                options: [
+                  'Replacing all digital certificates',
+                  'Inspecting encrypted HTTPS traffic for threats',
+                  'Synchronizing system clocks',
+                  'Preventing all encrypted communication',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'Why is time synchronization important when analyzing logs from multiple systems?',
+                options: [
+                  'It encrypts log records',
+                  'It removes duplicate log entries',
+                  'It reduces the size of log files',
+                  'It establishes a clear event order',
+                ],
+                answer: 3,
+              },
+              {
+                q: 'In Syslog severity levels, level 0 represents the least severe messages and level 7 represents the most severe.',
+                options: ['True', 'False'],
+                answer: 1,
+              },
+              {
+                q: 'Which PKI entity issues digital certificates that establish trust in public keys?',
+                options: [
+                  'Certificate Authority (CA)',
+                  'Endpoint agent',
+                  'Network agent',
+                  'Identity provider',
+                ],
+                answer: 0,
+              },
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Study advice',
+            tone: 'success',
+            text: 'Focus on recognizing where each technology fits: architecture and cloud models, authentication and federation, and the visibility tools that protect data and log activity.',
+          },
+        ],
+      },
+    ],
   },
   {
     id: 4,
