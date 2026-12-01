@@ -110,7 +110,9 @@ export default function Sidebar({
                 style={{ width: `${(completed.length / lessons.length) * 100}%` }}
               />
             </div>
-            <p>{readyCount} lesson ready · more coming soon</p>
+            <p>
+              {readyCount} {readyCount === 1 ? 'lesson' : 'lessons'} ready · more coming soon
+            </p>
           </div>
         </div>
       </aside>
