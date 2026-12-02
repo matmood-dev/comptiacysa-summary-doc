@@ -4918,12 +4918,454 @@ export const lessons: Lesson[] = [
   },
   {
     id: 9,
-    slug: 'threat-hunting',
-    title: 'Threat Hunting',
-    subtitle: 'Proactively search for threats that evade automated detection.',
-    status: 'coming',
-    minutes: 0,
-    sections: [],
+    slug: 'incident-response-communication',
+    title: 'Demonstrating Incident Response Communication',
+    subtitle:
+      'Communicate incidents clearly to stakeholders, meet reporting requirements, and use metrics and lessons learned to improve response.',
+    objective: '4.1, 2.5',
+    status: 'available',
+    minutes: 20,
+    cheatSheet: [
+      'STAKEHOLDER Anyone affected by or able to affect the incident',
+      'DECLARE/ESCALATE Officially recognize incident · notify appropriate personnel',
+      'REPORT 5Ws + timeline + impact + scope + evidence + recommendations',
+      'METRICS MTTD detect · MTTR respond · MTTRemediate resolve',
+    ],
+    sections: [
+      {
+        id: 'stakeholder-communication',
+        title: 'Stakeholder Communication and Escalation',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Effective incident response communication ensures stakeholders receive accurate, timely, relevant, and clear information about an incident.',
+          },
+          {
+            type: 'definition',
+            term: 'Stakeholder',
+            text: 'Any individual, group, or organization that can affect, be affected by, or perceive itself to be affected by an incident.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Examples include senior leadership, legal counsel, law enforcement, regulators, HR, PR, operations, vendors/suppliers, and employees.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Identify and prioritize stakeholders.',
+              'Understand their needs and interests.',
+              'Provide accurate and timely information.',
+              'Listen to feedback.',
+              'Use appropriate communication methods (email, phone, text, meetings, video conferences).',
+            ],
+          },
+          {
+            type: 'definition',
+            term: 'Public Relations (PR)',
+            text: 'Manages external communications, including press releases, media interviews, and communication with customers.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Incident Declaration and Escalation',
+          },
+          {
+            type: 'pairs',
+            items: [
+              { term: 'Incident declaration', text: 'Official recognition and documentation of an event as a security incident.' },
+              { term: 'Escalation', text: 'Notifying the appropriate personnel based on the incident’s severity and type.' },
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'A major data breach may require escalation to executive management; an attempted intrusion may require escalation to IT or the SOC. Incidents must be declared and escalated appropriately to ensure they receive required attention.',
+          },
+        ],
+      },
+      {
+        id: 'reporting-requirements',
+        title: 'Reporting Requirements and Regulatory Notification',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Organizations may be legally required to notify external parties when certain incidents occur. Reporting requirements specify who must be notified, when, what information must be disclosed, and which regulatory bodies or affected parties must be contacted.',
+          },
+          {
+            type: 'table',
+            headers: ['Breach Type', 'Description'],
+            rows: [
+              ['Data Exfiltration', 'An attacker accesses and transfers data to another location.'],
+              ['Insider Data Exfiltration', 'An employee or former employee uses their access to steal data.'],
+              ['Device Theft/Loss', 'A device is lost or stolen and may expose organizational data.'],
+              ['Accidental Data Breach', 'Human error or misconfiguration exposes data to unauthorized parties.'],
+              ['Integrity/Availability Breach', 'Data is modified, destroyed, or made unavailable.'],
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Suspected breaches',
+            tone: 'warning',
+            text: 'A suspected breach may have notification requirements similar to a confirmed breach.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Regulatory Notification Examples',
+          },
+          {
+            type: 'table',
+            headers: ['Regulation', 'Requirement'],
+            rows: [
+              ['GDPR', 'Notify the relevant supervisory authority generally within 72 hours of becoming aware of a personal data breach, where applicable.'],
+              ['HIPAA', 'Notify affected individuals and specified authorities. Additional media notification requirements apply to breaches affecting more than 500 individuals.'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Organizations cannot independently decide all notification requirements; applicable laws and regulations determine them.',
+          },
+        ],
+      },
+      {
+        id: 'ir-reporting',
+        title: 'Incident Response Reporting',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Leadership depends on IR reporting to understand incidents, assess organizational risk, make informed decisions, allocate resources, and demonstrate active risk management. Reports should provide accurate, actionable, unbiased information.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Executive Summary',
+          },
+          {
+            type: 'paragraph',
+            text: 'An executive summary provides a brief overview: purpose, key points, relevant background, and conclusion. It must be clear, concise, professional, specific, audience-appropriate, and free from unnecessary details and opinions.',
+          },
+          {
+            type: 'tip',
+            text: 'Executives need decision-making information, not excessive technical detail.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Essential Report Components (5Ws)',
+          },
+          {
+            type: 'table',
+            headers: ['Question', 'Meaning'],
+            rows: [
+              ['Who?', 'Who was involved?'],
+              ['What?', 'What happened or was affected?'],
+              ['When?', 'When did it occur?'],
+              ['Where?', 'Where did it occur?'],
+              ['Why?', 'Why did it happen?'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'A timeline of events provides a chronological sequence of significant events.',
+          },
+          {
+            type: 'table',
+            headers: ['Component', 'Meaning'],
+            rows: [
+              ['Impact', 'How the incident affected operations, data, personnel, or reputation.'],
+              ['Scope', 'The magnitude of the incident and resources needed for recovery.'],
+              ['Evidence', 'Information collected during the investigation.'],
+              ['Recommendations', 'Specific and actionable steps to address the incident.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Recommendations and Root Cause Analysis',
+          },
+          {
+            type: 'paragraph',
+            text: 'Recommendations should be specific, actionable, and measurable (e.g., reset passwords, implement MFA, remove unnecessary permissions, replace outdated systems, improve training, update patch policies, disable compromised accounts). Track whether they are implemented.',
+          },
+          {
+            type: 'definition',
+            term: 'Root Cause Analysis (RCA)',
+            text: 'Identifies the underlying cause of a problem: what went wrong, why it happened, what allowed it, and what corrective action prevents recurrence.',
+          },
+          {
+            type: 'tip',
+            text: 'Removing malware fixes the immediate problem. Root cause analysis identifies why the malware infection occurred.',
+          },
+        ],
+      },
+      {
+        id: 'metrics-improvement',
+        title: 'Incident Response Metrics and Continuous Improvement',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Metric', 'Meaning'],
+            rows: [
+              ['Mean Time to Detect (MTTD)', 'Average time between the incident’s initial occurrence and its detection.'],
+              ['Mean Time to Respond (MTTR)', 'Average time taken to respond to an incident.'],
+              ['Mean Time to Remediate', 'Average time taken to resolve an incident or correct the problem.'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'MTTD measures detection speed, Mean Time to Respond measures reaction speed after detection, and Mean Time to Remediate measures resolution speed. Decreasing response/recovery times generally indicates improvement, but results should be analyzed carefully.',
+          },
+          {
+            type: 'definition',
+            term: 'Alert volume',
+            text: 'The total number of alerts generated by monitoring or logging systems; useful for identifying trends and potentially hazardous conditions.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Continuous Improvement',
+          },
+          {
+            type: 'steps',
+            items: [
+              'Collect data from past incidents.',
+              'Analyze incident response performance.',
+              'Identify weaknesses.',
+              'Implement corrective actions.',
+              'Update procedures and tools.',
+              'Measure whether improvements were successful.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Lessons Learned',
+          },
+          {
+            type: 'list',
+            items: [
+              'Examines what worked and what failed.',
+              'Identifies mistakes and successes.',
+              'Improves future decision-making.',
+              'Determines whether leadership responses were effective.',
+              'Establishes clear next steps.',
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Implement improvements',
+            tone: 'warning',
+            text: 'Lessons learned are only useful if the recommended improvements are actually implemented.',
+          },
+        ],
+      },
+      {
+        id: 'practice-questions',
+        title: 'Practice Questions',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Work through the questions without looking at the notes. Pick an answer to check it instantly.',
+          },
+          {
+            type: 'quiz',
+            questions: [
+              {
+                q: 'What is a stakeholder?',
+                options: [
+                  'Only a member of the incident response team',
+                  'Anyone who can affect or be affected by an incident',
+                  'Only an external regulator',
+                  'Only senior management',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'What is the primary purpose of stakeholder management?',
+                options: [
+                  'Eliminate all communication',
+                  'Prevent incident reporting',
+                  'Identify stakeholder needs and communicate effectively',
+                  'Replace the incident response plan',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'Which team typically manages press releases and media interviews?',
+                options: ['Public Relations', 'Human Resources', 'IT Operations', 'Vulnerability Management'],
+                answer: 0,
+              },
+              {
+                q: 'What is incident declaration?',
+                options: [
+                  'Removing malware from a system',
+                  'Restoring a backup',
+                  'Collecting forensic evidence',
+                  'Officially recognizing and documenting an event as an incident',
+                ],
+                answer: 3,
+              },
+              {
+                q: 'What is escalation?',
+                options: [
+                  'Deleting an incident report',
+                  'Notifying appropriate personnel based on the incident',
+                  'Reimaging all affected systems',
+                  'Closing an incident ticket immediately',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'An employee uses their authorized access to steal company data. What type of breach is this?',
+                options: ['Accidental data breach', 'Device theft', 'Insider data exfiltration', 'Availability breach'],
+                answer: 2,
+              },
+              {
+                q: 'A company accidentally makes sensitive files publicly accessible due to a cloud misconfiguration. What type of breach is this?',
+                options: ['Accidental data breach', 'Insider data exfiltration', 'Device theft', 'External DDoS'],
+                answer: 0,
+              },
+              {
+                q: 'According to the lesson, what is the GDPR breach notification timeline?',
+                options: ['24 hours', '48 hours', '7 days', '72 hours'],
+                answer: 3,
+              },
+              {
+                q: 'What is the primary purpose of incident response reporting for leadership?',
+                options: [
+                  'Provide unnecessary technical details',
+                  'Support informed risk management and decision-making',
+                  'Replace all security controls',
+                  'Eliminate stakeholder communication',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'What is an executive summary?',
+                options: [
+                  'A complete forensic investigation',
+                  'A detailed list of every system log',
+                  "A brief overview of a report's purpose, key points, and conclusion",
+                  'A list of employee passwords',
+                ],
+                answer: 2,
+              },
+              {
+                q: "Which of the following is part of the 5W's?",
+                options: ['Who', 'Which software license', 'How much storage', 'Which programming language'],
+                answer: 0,
+              },
+              {
+                q: 'What does the scope of an incident describe?',
+                options: [
+                  "The incident response team's salary",
+                  "The organization's annual budget",
+                  'The number of security tools installed',
+                  'The magnitude of the incident and resources needed',
+                ],
+                answer: 3,
+              },
+              {
+                q: 'What is incident evidence?',
+                options: [
+                  'Only physical devices',
+                  'Information collected during an investigation that helps explain the incident',
+                  'Only employee interviews',
+                  'Only malware files',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'What should incident response recommendations be?',
+                options: [
+                  'General and optional',
+                  'Based only on opinions',
+                  'Specific, actionable, and measurable',
+                  'Unrelated to the incident',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'What is the purpose of root cause analysis?',
+                options: [
+                  'Identify the underlying cause of a problem',
+                  'Increase alert volume',
+                  'Delete all incident evidence',
+                  'Reduce the number of stakeholders',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'What does Mean Time to Detect (MTTD) measure?',
+                options: [
+                  'Average time to restore a backup',
+                  'Average time to respond after detection',
+                  'Average time to remediate vulnerabilities',
+                  "Average time between an incident's occurrence and detection",
+                ],
+                answer: 3,
+              },
+              {
+                q: 'What does Mean Time to Respond measure?',
+                options: [
+                  'Time taken to create a report',
+                  'Average time taken to respond to an incident',
+                  'Time taken to identify stakeholders',
+                  'Time taken to complete security training',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'What does Mean Time to Remediate measure?',
+                options: [
+                  'Time taken to detect an incident',
+                  'Time taken to declare an incident',
+                  'Average time taken to resolve an incident',
+                  'Time taken to notify the media',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'What does alert volume represent?',
+                options: [
+                  'The total number of alerts generated by a monitoring or logging system',
+                  'The number of employees in the organization',
+                  'The number of incidents that were legally reported',
+                  'The number of systems successfully recovered',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'What is the purpose of continuous improvement in incident response?',
+                options: [
+                  'Avoid reviewing past incidents',
+                  'Reduce communication with stakeholders',
+                  'Stop measuring response performance',
+                  'Improve response capabilities through analysis, feedback, and corrective actions',
+                ],
+                answer: 3,
+              },
+            ],
+          },
+          {
+            type: 'remember',
+            items: [
+              'Stakeholder = anyone affected by/able to affect incident; PR handles external comms.',
+              'Incident declaration = officially recognize/document; Escalation = notify appropriate personnel.',
+              'Suspected breaches may require notification; GDPR 72 hours (where applicable); HIPAA has 500+ media rule.',
+              'Executive summary = brief decision-maker overview; 5Ws = Who/What/When/Where/Why.',
+              'Impact = effects; Scope = magnitude/resources; Evidence = investigation info; RCA = underlying cause.',
+              'MTTD detect, MTTR respond, Mean Time to Remediate resolve; lessons learned only useful if implemented.',
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Exam priority',
+            tone: 'success',
+            text: 'Know stakeholder communication, declaration/escalation, breach types and notification rules, 5Ws/report components, RCA, MTTD/MTTR/Remediate, and continuous improvement.',
+          },
+        ],
+      },
+    ],
   },
   {
     id: 10,
