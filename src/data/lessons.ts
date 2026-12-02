@@ -6611,12 +6611,458 @@ export const lessons: Lesson[] = [
   },
   {
     id: 13,
-    slug: 'cloud-security',
-    title: 'Cloud & Virtualization Security',
-    subtitle: 'Secure cloud workloads, identities and virtual infrastructure.',
-    status: 'coming',
-    minutes: 0,
-    sections: [],
+    slug: 'scripting-analysis-concepts',
+    title: 'Exploring Scripting Tools and Analysis Concepts',
+    subtitle:
+      'Use Bash, PowerShell, Python, Regex, JSON/XML, and SIEM/log analysis to automate tasks and identify malicious activity.',
+    objective: '1.2, 1.3',
+    status: 'available',
+    minutes: 30,
+    cheatSheet: [
+      'BASH   $VAR retrieves · > overwrite · >> append · single quotes literal',
+      'PS     Verb-Noun cmdlets · .ps1 · Event 4625 failed logon · Set-ExecutionPolicy',
+      'REGEX  \\d digit · \\w word · \\s whitespace · ^ start · $ end',
+      'SIEM   Baseline normal · auth.log · port 4444/Netcat suspicious backdoor',
+    ],
+    sections: [
+      {
+        id: 'scripting-basics',
+        title: 'Scripting Languages and Bash',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Scripting languages are interpreted at runtime. They automate repetitive tasks, manage systems, search/analyze logs, perform security assessments, collect network information, and automate penetration-testing activities. Scripts can be used by both defenders and attackers.',
+          },
+          {
+            type: 'table',
+            headers: ['Shell', 'Description'],
+            rows: [
+              ['sh', 'Bourne Shell; simple, lightweight.'],
+              ['bash', 'Bourne Again Shell; improved and widely used.'],
+              ['ksh', 'Korn Shell; common on UNIX systems such as IBM AIX.'],
+              ['csh', 'C Shell; associated with proprietary UNIX such as Solaris.'],
+              ['tcsh', 'Improved version of C Shell.'],
+              ['zsh', 'Z Shell; extends Bash functionality and supports plugins.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Common Linux Commands',
+          },
+          {
+            type: 'table',
+            headers: ['Command', 'Purpose'],
+            rows: [
+              ['cat / tail / head', 'Display file contents / last 10 lines / first 10 lines.'],
+              ['touch / mkdir', 'Create empty file / create directory.'],
+              ['cp / mv / rm', 'Copy / move or rename / remove files or directories.'],
+              ['file / ls', 'Identify file types / list directory contents.'],
+              ['locate / find', 'Search files using database / search filesystem.'],
+              ['wget / curl', 'Retrieve HTTP content / retrieve content with more options.'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Administrative commands to monitor: `vi/vim`, `nano`, `su`, `sudo`, `useradd`, `usermod`, `chmod`, `chown`, `mkfifo` (named pipe).',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Bash Variables, Arithmetic, and Logic',
+          },
+          {
+            type: 'paragraph',
+            text: 'Variables store reusable values: `SERVER=10.0.2.26`; `$SERVER` retrieves it; `export` makes it available in the current shell environment. `$` means retrieve the value of a variable.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Arithmetic operators: `+ - * / %` (modulus). Bash can use `expr` and backticks for arithmetic. Boolean operators: `== != -eq -ne -gt -lt -ge -le`. Remember: `=` assigns, `==` compares.',
+          },
+          {
+            type: 'paragraph',
+            text: 'If/else supports `if`, `elif`, `else`; comparisons are enclosed in square brackets with spaces. While loops repeat commands until a condition is met (example: guess loop until CTRL+C).',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Quotes and Redirection',
+          },
+          {
+            type: 'table',
+            headers: ['Syntax', 'Purpose'],
+            rows: [
+              ["Single quotes ' '", 'Treat enclosed content as literal text.'],
+              ['Double quotes " "', 'Preserve text while allowing variable and command substitution.'],
+              ['Backticks ` `', 'Execute a command and substitute its output.'],
+              ['>', 'Redirect output and overwrite destination file.'],
+              ['>>', 'Append output to end of file.'],
+              ['|', 'Pipe output into another command.'],
+            ],
+          },
+          {
+            type: 'tip',
+            text: 'Single quotes prevent command substitution; double quotes allow it. `>` overwrites; `>>` appends.',
+          },
+        ],
+      },
+      {
+        id: 'powershell-python',
+        title: 'PowerShell, WMIC, and Python',
+        blocks: [
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Windows PowerShell',
+          },
+          {
+            type: 'paragraph',
+            text: 'PowerShell provides advanced Windows command-line and scripting capabilities. It uses cmdlets with Verb-Noun naming, `.ps1` scripts, supports automation/admin tasks, and can access Windows logs and system information.',
+          },
+          {
+            type: 'table',
+            headers: ['Cmdlet', 'Purpose'],
+            rows: [
+              ['Get-Help', 'Displays help information.'],
+              ['Invoke-Command', 'Executes commands.'],
+              ['New-Item / Set-Content / Get-Content', 'Create item / write content / read content.'],
+              ['Get-EventLog', 'Retrieves event log information.'],
+              ['Set-ExecutionPolicy', 'Changes script execution policy.'],
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Important PowerShell points',
+            tone: 'warning',
+            text: 'Event ID 4625 identifies failed logon attempts in the Windows Security log. Set-ExecutionPolicy changes script execution policy and should be monitored because it can weaken security controls.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'WMIC and Python',
+          },
+          {
+            type: 'paragraph',
+            text: 'WMIC (Windows Management Instrumentation Command-Line) is used for Windows administration/automation, queries hardware/software/OS/services, can execute commands remotely on authenticated hosts, and can be abused by attackers for remote execution.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Python is an interpreted, high-level language with `.py` scripts and a required runtime. It supports many libraries and is used for log analysis, network traffic analysis, malware detection, system monitoring, reconnaissance, and exploitation.',
+          },
+        ],
+      },
+      {
+        id: 'regex-json-xml',
+        title: 'Regular Expressions, JSON, and XML',
+        blocks: [
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Regular Expressions (Regex)',
+          },
+          {
+            type: 'paragraph',
+            text: 'Regex matches patterns in text when the exact value is unknown but its format is predictable (credit cards, phone numbers, emails, log patterns, search/replace).',
+          },
+          {
+            type: 'table',
+            headers: ['Symbol', 'Meaning'],
+            rows: [
+              ['.', 'Matches any character.'],
+              ['* / ?', 'Zero or more / zero or one occurrence.'],
+              ['[ABC] / [A-Z]', 'One character from set / range.'],
+              ['\\w / \\d / \\s', 'Word character / digit / whitespace.'],
+              ['^ / $', 'Beginning / end of a string.'],
+              ['{1,3}', 'Quantifier: between one and three occurrences.'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Example: `\\d{3}[-.\\s]\\d{3}[-.\\s]\\d{4}` matches phone numbers with three digits, separator, three digits, separator, four digits. Regex is pattern matching, not simply searching for an exact known value.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'JSON and XML',
+          },
+          {
+            type: 'table',
+            headers: ['JSON', 'XML'],
+            rows: [
+              ['Uses key/value pairs.', 'Uses opening and closing tags.'],
+              ['Uses {} and [] for arrays.', 'Uses custom tags.'],
+              ['Simpler syntax.', 'More verbose syntax.'],
+              ['Object-oriented data format.', 'Markup language.'],
+              ['Supports strings, objects, numbers, arrays, Boolean, null.', 'Primarily designed to transfer data.'],
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Security consideration',
+            tone: 'warning',
+            text: 'Both JSON and XML can transmit sensitive information such as usernames, passwords, and PII. Input validation and transport encryption are important protections.',
+          },
+        ],
+      },
+      {
+        id: 'malicious-activity-analysis',
+        title: 'Identifying Malicious Activity Through Analysis',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Security analysts identify malicious activity by looking for unusual patterns and anomalies. Methods include network traffic analysis, log monitoring, user activity monitoring, malware analysis, SIEM analysis, endpoint protection, and IDS/IPS monitoring.',
+          },
+          {
+            type: 'definition',
+            term: 'Anomalous activity',
+            text: 'Behavior that differs from normal system behavior. An anomaly does not automatically mean an attack.',
+          },
+          {
+            type: 'table',
+            headers: ['Indicator', 'Possible Explanation'],
+            rows: [
+              ['Unusual network traffic', 'Data exfiltration or legitimate traffic spike.'],
+              ['High CPU or memory usage', 'Malware, resource-intensive apps, or hardware issues.'],
+              ['Suspicious user behavior', 'Unauthorized access or configuration changes.'],
+              ['Unexpected system crashes', 'Malware, software bugs, or hardware failure.'],
+            ],
+          },
+          {
+            type: 'definition',
+            term: 'Baseline',
+            text: 'A representation of normal system, network, and user behavior. Compare current activity against baselines to identify anomalies.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Accounts, Output, and Service Interruption',
+          },
+          {
+            type: 'paragraph',
+            text: 'Unexpected account creation may indicate unauthorized access, privilege escalation, backdoor creation, insider threats, or attempts to hide activity. Ghost accounts conceal activity. Context is important.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Unexpected outbound communication can indicate data exfiltration, C2, backdoors, or secondary malware. Look for unusual traffic, unknown files/processes, unexpected app communication, suspicious IPs, unusual protocols, large external transfers, off-hours communication, suspicious/recently registered domains, and encrypted/obfuscated communication.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Service interruption may be caused by DoS attacks, ransomware, exploited vulnerabilities, or insider threats. Application logs help detect unauthorized access, repeated login attempts, configuration changes, unusual behavior, incident sources, and audit activity.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'SIEM Investigation Example (Wazuh)',
+          },
+          {
+            type: 'steps',
+            items: [
+              'Identify suspicious activity: spike in auth failures/unusual alerts in dashboard.',
+              'Confirm failed logins: check `/var/log/auth.log`, filter for failed password (repeated attempts against user `tux`).',
+              'Investigate further: SIEM correlates events showing successful password attack and additional suspicious activity/MITRE ATT&CK techniques.',
+              'Identify new account: search auth log for new user; discover `hax0r`.',
+              'Identify backdoor: suspicious activity on port 4444 (commonly Metasploit); `netstat`/`ss` shows Netcat backdoor.',
+            ],
+          },
+          {
+            type: 'tip',
+            text: 'A combination of failed logins, successful authentication, unexpected account creation, and suspicious network connections can indicate a successful compromise.',
+          },
+        ],
+      },
+      {
+        id: 'practice-questions',
+        title: 'Practice Questions',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Work through the questions without looking at the notes. Pick an answer to check it instantly.',
+          },
+          {
+            type: 'quiz',
+            questions: [
+              {
+                q: 'What distinguishes scripting languages from compiled programming languages according to the lesson?',
+                options: [
+                  'They require no runtime environment.',
+                  'They are interpreted at runtime.',
+                  'They always run faster than compiled programs.',
+                  'They cannot interact with operating systems.',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'Which command displays the last 10 lines of a file?',
+                options: ['head', 'cat', 'tail', 'touch'],
+                answer: 2,
+              },
+              {
+                q: 'Which command executes another command with elevated privileges?',
+                options: ['sudo', 'chmod', 'useradd', 'locate'],
+                answer: 0,
+              },
+              {
+                q: 'In Bash, what does `$SERVER` represent?',
+                options: [
+                  'A command to create a server.',
+                  'A variable declaration.',
+                  'A directory named SERVER.',
+                  'The value stored in the SERVER variable.',
+                ],
+                answer: 3,
+              },
+              {
+                q: 'Which operator represents greater than in Bash comparisons?',
+                options: ['-lt', '-gt', '-eq', '-ne'],
+                answer: 1,
+              },
+              {
+                q: 'What is the purpose of a while loop?',
+                options: [
+                  'To delete files automatically.',
+                  'To compare two variables once.',
+                  'To repeatedly execute commands until a condition is met.',
+                  'To redirect output to a file.',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'Which quotation type treats enclosed content as literal text?',
+                options: ['Single quotes', 'Double quotes', 'Backticks', 'Parentheses'],
+                answer: 0,
+              },
+              {
+                q: 'What is the difference between `>` and `>>`?',
+                options: [
+                  'Both append output.',
+                  'Both overwrite files.',
+                  '`>` reads files, while `>>` deletes files.',
+                  '`>` overwrites, while `>>` appends.',
+                ],
+                answer: 3,
+              },
+              {
+                q: 'Which statement correctly describes PowerShell?',
+                options: [
+                  'It only supports Linux systems.',
+                  'It uses Verb-Noun cmdlets and `.ps1` scripts.',
+                  'It is a compiled programming language.',
+                  'It cannot access Windows event logs.',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'What does Windows Security Event ID 4625 represent?',
+                options: ['Successful login.', 'New user creation.', 'Failed logon attempt.', 'Firewall disabled.'],
+                answer: 2,
+              },
+              {
+                q: 'Which Windows tool can be abused to execute commands remotely on authenticated hosts?',
+                options: ['WMIC', 'Nano', 'GDB', 'Nikto'],
+                answer: 0,
+              },
+              {
+                q: 'What is the primary purpose of regular expressions?',
+                options: [
+                  'Encrypting network traffic.',
+                  'Managing user permissions.',
+                  'Creating virtual machines.',
+                  'Matching patterns in text and data.',
+                ],
+                answer: 3,
+              },
+              {
+                q: 'Which regex symbol represents a digit?',
+                options: ['\\w', '\\d', '\\s', '^'],
+                answer: 1,
+              },
+              {
+                q: 'What does the `$` symbol represent in regular expressions?',
+                options: ['Beginning of a string.', 'Any digit.', 'End of a string.', 'Any whitespace.'],
+                answer: 2,
+              },
+              {
+                q: 'Which statement correctly describes JSON?',
+                options: [
+                  'It uses key/value pairs, curly brackets, and arrays.',
+                  'It requires opening and closing tags.',
+                  'It is exclusively used for database encryption.',
+                  'It is a compiled programming language.',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'What is the primary difference between JSON and XML?',
+                options: [
+                  'JSON cannot transfer data.',
+                  'XML only works with JavaScript.',
+                  'JSON requires opening and closing tags.',
+                  'JSON uses key/value pairs, while XML uses tags.',
+                ],
+                answer: 3,
+              },
+              {
+                q: 'What is a baseline in security monitoring?',
+                options: [
+                  'A list of known malicious IP addresses.',
+                  'A representation of normal expected behavior.',
+                  'A collection of compromised accounts.',
+                  'A record of all blocked connections.',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'Why might an attacker create a new user account after compromising a system?',
+                options: [
+                  'To improve system performance.',
+                  'To update the operating system.',
+                  'To maintain access or establish a backdoor.',
+                  'To reduce network traffic.',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'In the Wazuh investigation example, what did the discovery of port 4444 and Netcat indicate?',
+                options: [
+                  'A suspicious backdoor connection.',
+                  'A normal software update.',
+                  'A DNS configuration issue.',
+                  'A legitimate database connection.',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'Which sequence best describes the attack demonstrated in the Wazuh example?',
+                options: [
+                  'New account creation → failed login → firewall update → system recovery.',
+                  'Netcat connection → successful login → password attack → account removal.',
+                  'Service interruption → software update → new account → successful backup.',
+                  'Password attack → successful access → new account creation → Netcat backdoor.',
+                ],
+                answer: 3,
+              },
+            ],
+          },
+          {
+            type: 'remember',
+            items: [
+              'Bash: $VAR retrieves value; = assigns, == compares; -gt/-lt/-eq compare; > overwrites, >> appends.',
+              'Single quotes literal; double quotes allow variable/command substitution; backticks execute command.',
+              'PowerShell: Verb-Noun cmdlets, .ps1 scripts, Event ID 4625 failed logon, Set-ExecutionPolicy changes script policy.',
+              'WMIC can be abused for remote execution; Python .py interpreted with many security libraries.',
+              'Regex: \\d digit, \\w word, \\s whitespace, ^ start, $ end; JSON key/value pairs, XML tags.',
+              'Baseline = normal behavior; ghost account hides activity; auth.log for Linux auth; port 4444/Netcat suspicious backdoor.',
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Exam priority',
+            tone: 'success',
+            text: 'Focus on Bash operators/quotes/redirection, PowerShell cmdlets/Event 4625/Set-ExecutionPolicy, Regex symbols, JSON vs. XML, and recognizing compromise via logs/SIEM (failed logins, new account, suspicious port/backdoor).',
+          },
+        ],
+      },
+    ],
   },
   {
     id: 14,
