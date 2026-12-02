@@ -4359,12 +4359,562 @@ export const lessons: Lesson[] = [
   },
   {
     id: 8,
-    slug: 'containment-eradication-recovery',
-    title: 'Containment, Eradication & Recovery',
-    subtitle: 'Contain threats, remove root causes and restore operations.',
-    status: 'coming',
-    minutes: 0,
-    sections: [],
+    slug: 'incident-response-activities',
+    title: 'Explaining Incident Response Activities',
+    subtitle:
+      'Understand incident response planning, playbooks, triage, digital forensics, containment, recovery, and business continuity.',
+    objective: '3.1, 3.2',
+    status: 'available',
+    minutes: 30,
+    cheatSheet: [
+      'IR CYCLE  Prep → Detect/Analyze → Contain → Eradicate/Recover → Post-incident',
+      'FORENSICS Identify → Collect → Analyze → Report (volatility first)',
+      'SIEM detects/analyzes · SOAR automates/coordinates response',
+      'BC keeps business running · DR restores IT; DR is part of BC',
+    ],
+    sections: [
+      {
+        id: 'ir-planning',
+        title: 'Incident Response Planning',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Incident Response (IR) is the process of identifying, investigating, containing, and recovering from security incidents to minimize damage and restore normal operations.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Incident Response Life Cycle',
+          },
+          {
+            type: 'table',
+            headers: ['Phase', 'Main Purpose'],
+            rows: [
+              ['1. Preparation', 'Harden systems, create policies, train staff, and prepare tools and procedures.'],
+              ['2. Detection and Analysis', 'Identify incidents, determine severity, investigate, and notify stakeholders.'],
+              ['3. Containment', 'Limit the incident’s spread and impact.'],
+              ['4. Eradication and Recovery', 'Remove the cause, eliminate threats, and restore systems securely.'],
+              ['5. Post-incident Activity', 'Document the incident, review the response, and identify improvements.'],
+            ],
+          },
+          {
+            type: 'tip',
+            text: 'The incident response life cycle is continuous. Lessons learned feed back into the preparation phase.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Incident Response Plan (IRP)',
+          },
+          {
+            type: 'list',
+            items: [
+              '**Policies:** Expectations, responsibilities, reporting requirements, and communication rules.',
+              '**Procedures:** Specific steps to respond to incidents.',
+              '**Playbooks:** Detailed response instructions for particular incident types.',
+              '**Tools and resources:** SIEM, IDS, vulnerability scanners, NetFlow analyzers, monitoring tools, proxies, and gateways.',
+              '**Threat identification:** Threat modeling and risk analysis.',
+              '**Impact assessment:** Evaluating potential damage.',
+              '**Testing:** Ensuring the plan works effectively.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Incident Response Playbooks',
+          },
+          {
+            type: 'table',
+            headers: ['Playbook', 'Key Actions'],
+            rows: [
+              ['Ransomware', 'Identify affected systems and isolate them quickly. Prefer disconnecting over powering off to preserve forensic evidence and potentially recover encryption keys from memory.'],
+              ['Data exfiltration', 'Determine what data was accessed or copied, perform forensic analysis, and meet notification requirements.'],
+              ['Social engineering/phishing', 'Notify users, search email for similar messages, analyze links/attachments in a sandbox, update detection rules, and reset affected passwords.'],
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Hack-back',
+            tone: 'warning',
+            text: 'Attempting to delete data from an attacker’s system may provide limited mitigation and is not guaranteed to remove all copies.',
+          },
+        ],
+      },
+      {
+        id: 'ir-tools-testing-triage',
+        title: 'Tools, Testing, and Triage',
+        blocks: [
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Incident Response Tools',
+          },
+          {
+            type: 'table',
+            headers: ['Tool', 'Purpose'],
+            rows: [
+              ['SIEM', 'Collects and analyzes logs from multiple sources.'],
+              ['IDS', 'Detects suspicious activity and generates alerts.'],
+              ['Vulnerability Scanner', 'Identifies vulnerabilities and verifies remediation.'],
+              ['NetFlow Analyzer', 'Provides visibility into network traffic volume and protocols.'],
+              ['Infrastructure Monitoring', 'Monitors availability, latency, and capacity.'],
+              ['Proxies/Gateways', 'Provide visibility into incoming and outgoing traffic.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Incident Response Testing',
+          },
+          {
+            type: 'table',
+            headers: ['Method', 'Description'],
+            rows: [
+              ['Tabletop Exercise', 'Personnel discuss how they would respond to a hypothetical incident. No actual attack simulation is required.'],
+              ['Mock Incident', 'Scenario-based simulation to test how the plan works.'],
+              ['Full Incident Simulation', 'Tests the complete response process, including all relevant teams and communication.'],
+              ['Penetration Testing', 'Testers attempt an intrusion using a planned scenario to evaluate detection and response.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Detection and Triage',
+          },
+          {
+            type: 'paragraph',
+            text: 'SIEM helps detect incidents by analyzing logs, identifying suspicious patterns, generating alerts, and supporting historical investigations. Indicators of Compromise (IoCs) are clues that a system or environment may have been compromised.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Unusual network traffic.',
+              'Unexpected privileged account activity.',
+              'High volumes of failed logins.',
+              'Suspicious registry or system file changes.',
+              'Unknown processes, services, or scheduled tasks.',
+              'Unexpected encrypted files.',
+              'Unusual DNS requests.',
+              'Alerts from IDS/IPS or endpoint protection.',
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Triage determines scope and severity and helps establish what happened, where, how, and when. Prioritize alerts based on severity and risk, not simply the order in which they arrive.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Communication Plan',
+          },
+          {
+            type: 'list',
+            items: [
+              'Use secure, preferably out-of-band channels that attackers cannot intercept.',
+              'Have a single point of contact for external stakeholders.',
+              'Follow a defined escalation process.',
+              'Share information on a need-to-know basis.',
+              'Avoid alerting attackers or releasing information through unauthorized channels.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Security Automation',
+          },
+          {
+            type: 'definition',
+            term: 'SOAR',
+            text: 'Security Orchestration, Automation, and Response integrates with SIEM and automates incident response workflows.',
+          },
+          {
+            type: 'paragraph',
+            text: 'SOAR can execute predefined runbook steps, automate repetitive investigation tasks, document actions, and forward unresolved incidents to human analysts.',
+          },
+          {
+            type: 'tip',
+            text: 'SIEM detects and analyzes; SOAR automates and coordinates responses.',
+          },
+        ],
+      },
+      {
+        id: 'digital-forensics',
+        title: 'Digital Forensics and Evidence',
+        blocks: [
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Digital Forensics Process',
+          },
+          {
+            type: 'steps',
+            items: [
+              'Identification — Secure the scene, identify evidence, and document it.',
+              'Collection — Collect evidence using authorized and legally defensible methods.',
+              'Analysis — Examine copies of evidence using reliable tools and repeatable methods.',
+              'Reporting/Presentation — Document methods, tools, findings, and conclusions.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Order of Volatility',
+          },
+          {
+            type: 'paragraph',
+            text: 'Collect the most volatile evidence first because it disappears quickly.',
+          },
+          {
+            type: 'steps',
+            items: [
+              'CPU registers and cache.',
+              'System memory (RAM).',
+              'Persistent storage (HDD, SSD, flash).',
+              'Remote logging and monitoring data.',
+              'Physical configuration and network topology.',
+              'Archival media.',
+            ],
+          },
+          {
+            type: 'tip',
+            text: 'RAM is more volatile than a hard drive. Evidence collection should follow the order of volatility.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Evidence Preservation and Chain of Custody',
+          },
+          {
+            type: 'list',
+            items: [
+              'Label, bag, and seal evidence.',
+              'Use tamper-evident and antistatic bags.',
+              'Store evidence securely.',
+              'Document all evidence handling.',
+              'Use hashes to verify integrity.',
+            ],
+          },
+          {
+            type: 'definition',
+            term: 'Chain of custody',
+            text: 'The record of evidence handling from collection through presentation in court, documenting who handled it, when/where collected, where stored, and methods/tools used.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Hashing verifies that evidence and forensic copies remain identical.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Legal Process',
+          },
+          {
+            type: 'table',
+            headers: ['Term', 'Meaning'],
+            rows: [
+              ['Legal Hold', 'Instruction to preserve information relevant to a pending legal case.'],
+              ['e-Discovery', 'Identifying, collecting, and providing electronically stored information (ESI) for legal proceedings.'],
+              ['BYOD', 'Bring Your Own Device; legal authorization is important when collecting data from personally owned devices.'],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'containment-recovery-bc',
+        title: 'Containment, Recovery, and Continuity',
+        blocks: [
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Impact Analysis',
+          },
+          {
+            type: 'table',
+            headers: ['Impact Type', 'Meaning'],
+            rows: [
+              ['Localized impact', 'Affects a small group, department, or limited number of systems.'],
+              ['Organization impact', 'Affects mission-essential functions and may prevent the organization from operating as intended.'],
+              ['Immediate impact', 'Direct costs such as downtime, asset damage, fees, and penalties.'],
+              ['Total impact', 'Includes later costs such as reputational damage and loss of brand value.'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Incident impact should be reassessed as new information becomes available.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Containment',
+          },
+          {
+            type: 'paragraph',
+            text: 'Containment limits the spread and damage of an incident. Isolation examples: disconnect a compromised server, disable a router interface, disable a compromised user account, or disable an affected application service.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Consider personnel safety.',
+              'Prevent further damage.',
+              'Preserve forensic evidence.',
+              'Avoid alerting the attacker.',
+              'Determine whether the incident is part of a larger attack.',
+              'Document and timestamp containment actions.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Reimaging, Recovery, and Remediation',
+          },
+          {
+            type: 'definition',
+            term: 'Reimaging',
+            text: 'Restoring a system using a known clean backup or disk image. A clean image should have secure baseline configurations, be fully patched, and contain no malware.',
+          },
+          {
+            type: 'paragraph',
+            text: 'For malware-infected systems, reimaging is generally preferred over relying solely on antimalware removal.',
+          },
+          {
+            type: 'pairs',
+            items: [
+              { term: 'Recovery', text: 'Restore systems and services to normal business operation.' },
+              { term: 'Remediation', text: 'Permanently correct the root cause to prevent recurrence.' },
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Example: recovering a compromised server restores service; remediating patches the vulnerability that allowed the compromise and fixes the process that left it unpatched.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Compensating Controls',
+          },
+          {
+            type: 'paragraph',
+            text: 'A compensating control is an alternative control used when the primary control cannot be implemented. It should serve the same purpose, provide equal or better protection, be approved by leadership, and be documented and monitored.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Business Continuity vs. Disaster Recovery',
+          },
+          {
+            type: 'table',
+            headers: ['Business Continuity (BC)', 'Disaster Recovery (DR)'],
+            rows: [
+              ['Keeps the organization operating during and after a disaster.', 'Restores critical systems and services after a disaster.'],
+              ['Broader scope.', 'Narrower scope.'],
+              ['Includes people, processes, facilities, communications, and business operations.', 'Focuses on restoring IT systems and infrastructure.'],
+              ['Covers ongoing operations and return to normal.', 'Focuses on immediate recovery of critical technology.'],
+            ],
+          },
+          {
+            type: 'tip',
+            text: 'DR is a component of BC.',
+          },
+        ],
+      },
+      {
+        id: 'practice-questions',
+        title: 'Practice Questions',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Work through the questions without looking at the notes. Pick an answer to check it instantly.',
+          },
+          {
+            type: 'quiz',
+            questions: [
+              {
+                q: 'What is the first phase of the incident response life cycle?',
+                options: ['Containment', 'Preparation', 'Detection and Analysis', 'Post-incident Activity'],
+                answer: 1,
+              },
+              {
+                q: 'Which phase determines whether an incident occurred and evaluates its severity?',
+                options: ['Eradication', 'Recovery', 'Detection and Analysis', 'Preparation'],
+                answer: 2,
+              },
+              {
+                q: "What is the primary purpose of containment?",
+                options: [
+                  'Identify the attacker',
+                  'Limit the scope and impact of the incident',
+                  'Restore all systems',
+                  'Write the final report',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'Which incident response testing method involves personnel discussing a hypothetical incident?',
+                options: ['Full incident simulation', 'Penetration testing', 'Mock incident', 'Tabletop exercise'],
+                answer: 3,
+              },
+              {
+                q: 'Which tool collects and analyzes logs from multiple sources?',
+                options: ['NetFlow Analyzer', 'SIEM', 'Vulnerability Scanner', 'Proxy'],
+                answer: 1,
+              },
+              {
+                q: 'What is the primary purpose of SOAR?',
+                options: [
+                  'Store forensic evidence',
+                  'Replace all security analysts',
+                  'Automate and coordinate incident response workflows',
+                  'Perform only vulnerability scans',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'What does triage help determine?',
+                options: [
+                  "The incident's scope and severity",
+                  "The organization's annual budget",
+                  'The software license type',
+                  "The employee's job title",
+                ],
+                answer: 0,
+              },
+              {
+                q: 'Which of the following is an indicator of compromise?',
+                options: [
+                  'A scheduled maintenance window',
+                  'A normal software update',
+                  'An approved configuration change',
+                  'Unexpected use of a privileged account',
+                ],
+                answer: 3,
+              },
+              {
+                q: 'Which communication method is preferred when attackers may monitor corporate systems?',
+                options: ['Corporate email', 'Out-of-band communication', 'Public social media', 'Internal VoIP only'],
+                answer: 1,
+              },
+              {
+                q: 'What is the correct order of the digital forensics process?',
+                options: [
+                  'Collection, Identification, Reporting, Analysis',
+                  'Analysis, Collection, Identification, Reporting',
+                  'Identification, Collection, Analysis, Reporting',
+                  'Identification, Analysis, Collection, Reporting',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'Which evidence should generally be collected first according to the order of volatility?',
+                options: ['CPU registers and cache', 'Archival media', 'Hard drive data', 'Network topology'],
+                answer: 0,
+              },
+              {
+                q: 'What is the chain of custody?',
+                options: [
+                  'A list of vulnerabilities found during scanning',
+                  'A record of evidence handling from collection through presentation',
+                  'A list of incident response team members',
+                  'A backup schedule',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'What is the purpose of hashing digital evidence?',
+                options: [
+                  'Encrypt evidence for transmission',
+                  'Remove malware from evidence',
+                  'Verify evidence integrity',
+                  'Compress evidence files',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'What does a legal hold require?',
+                options: [
+                  'Immediate deletion of old files',
+                  'Reimaging all company computers',
+                  'Disabling all user accounts',
+                  'Preserving information relevant to a pending legal case',
+                ],
+                answer: 3,
+              },
+              {
+                q: 'What is e-Discovery?',
+                options: [
+                  'Identifying, collecting, and providing electronically stored information for legal proceedings',
+                  'Discovering vulnerabilities through network scanning',
+                  'Finding malware using SIEM',
+                  'Restoring deleted data from backups',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'Which term describes direct costs such as downtime, asset damage, and penalties?',
+                options: ['Total impact', 'Immediate impact', 'Localized impact', 'Organization impact'],
+                answer: 1,
+              },
+              {
+                q: 'What is the main purpose of reimaging an infected system?',
+                options: [
+                  "Preserve the attacker's access",
+                  'Collect network traffic',
+                  'Restore the system using a known clean image',
+                  "Increase the system's storage capacity",
+                ],
+                answer: 2,
+              },
+              {
+                q: 'What is remediation?',
+                options: [
+                  'Temporarily restoring a service',
+                  'Isolating a compromised system',
+                  'Collecting evidence',
+                  'Correcting the root cause to prevent recurrence',
+                ],
+                answer: 3,
+              },
+              {
+                q: 'What is a compensating control?',
+                options: [
+                  'An alternative control providing the same or better protection when the primary control cannot be implemented',
+                  'A control that removes all security policies',
+                  'A temporary method that provides no protection',
+                  'A control used only after a disaster',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'Which statement correctly describes business continuity and disaster recovery?',
+                options: [
+                  'They are exactly the same',
+                  'Business continuity restores IT systems only',
+                  'Disaster recovery is part of business continuity',
+                  'Disaster recovery has a broader scope than business continuity',
+                ],
+                answer: 2,
+              },
+            ],
+          },
+          {
+            type: 'remember',
+            items: [
+              'IR phases: Preparation → Detection/Analysis → Containment → Eradication/Recovery → Post-incident.',
+              'Forensics: Identification → Collection → Analysis → Reporting/Presentation; follow order of volatility.',
+              'Tabletop = discussion; Full simulation = complete process; SIEM detects/analyzes; SOAR automates response.',
+              'Chain of custody = evidence handling record; Legal hold = preserve; e-Discovery = collect/provide ESI.',
+              'Immediate impact = direct costs; Total impact = direct + later/reputation costs.',
+              'Recovery restores operations; Remediation fixes root cause; DR is part of BC.',
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Exam priority',
+            tone: 'success',
+            text: 'Know IR and forensics phase order, SIEM vs. SOAR, order of volatility, chain of custody/legal hold/e-Discovery, containment vs. recovery vs. remediation, and BC vs. DR.',
+          },
+        ],
+      },
+    ],
   },
   {
     id: 9,
