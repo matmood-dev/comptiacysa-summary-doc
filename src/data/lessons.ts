@@ -5369,12 +5369,486 @@ export const lessons: Lesson[] = [
   },
   {
     id: 10,
-    slug: 'digital-forensics',
-    title: 'Digital Forensics Fundamentals',
-    subtitle: 'Collect, preserve and analyze digital evidence.',
-    status: 'coming',
-    minutes: 0,
-    sections: [],
+    slug: 'malicious-activity-tools',
+    title: 'Applying Tools to Identify Malicious Activity',
+    subtitle:
+      'Use packet capture, EDR, sandboxing, SIEM/SOAR, and analysis techniques to identify malicious behavior and investigate attacks.',
+    objective: '1.3, 3.1',
+    status: 'available',
+    minutes: 30,
+    cheatSheet: [
+      'CAPTURE tcpdump/Wireshark/tshark/WinDump · -w write · -r read · -nn numeric',
+      'EDR endpoint visibility/history · Sandbox isolates suspicious files',
+      'SIEM aggregate/correlate/alert · SOAR automates playbooks/runbooks',
+      'EMAIL SPF authorized senders · DKIM signature · DMARC failure handling',
+    ],
+    sections: [
+      {
+        id: 'capture-edr-analysis',
+        title: 'Packet Capture, EDR, and Analysis Tools',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Tool', 'Key Purpose'],
+            rows: [
+              ['Wireshark', 'GUI-based packet capture and protocol analysis tool.'],
+              ['tshark', 'Command-line version of Wireshark.'],
+              ['tcpdump', 'Command-line packet capture tool commonly used on Linux.'],
+              ['WinDump', 'Windows version of tcpdump.'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Wireshark can capture/analyze packets, apply capture and display filters, follow TCP Stream to reconstruct sessions, and save/analyze PCAP/PCAPNG files.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Important tcpdump Switches',
+          },
+          {
+            type: 'table',
+            headers: ['Switch', 'Purpose'],
+            rows: [
+              ['-n', 'Display numeric addresses without resolving hostnames.'],
+              ['-nn', 'Display numeric addresses and ports.'],
+              ['-e', 'Include Ethernet header.'],
+              ['-v, -vv, -vvv', 'Increase output detail.'],
+              ['-X', 'Display packet payload in hex and ASCII.'],
+              ['-s 0', 'Capture the full packet.'],
+              ['-w', 'Write packets to a file.'],
+              ['-r', 'Read a capture file.'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Common tcpdump filters: `host`, `src`/`dst`, `net`, `port`, `proto`. Example: `tcpdump -i eth0 -w capture.pcap`.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Endpoint Detection and Response (EDR)',
+          },
+          {
+            type: 'paragraph',
+            text: 'EDR provides real-time and historical endpoint visibility to detect, investigate, and respond to suspicious activity. Unlike traditional antivirus, EDR helps answer: “What happened on the endpoint?”',
+          },
+          {
+            type: 'list',
+            items: [
+              'Components: centralized security monitoring platform, endpoint acquisition points, data analysis engine.',
+              'Capabilities: malware detection, URL filtering, endpoint monitoring, incident investigation, orchestration, and detecting emerging threats.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Common Analysis Tools',
+          },
+          {
+            type: 'table',
+            headers: ['Tool', 'Purpose'],
+            rows: [
+              ['Whois', 'Retrieves domain/IP registration information.'],
+              ['AbuseIPDB', 'Checks IP addresses for reported malicious activity.'],
+              ['strings', 'Extracts readable characters from binary files.'],
+              ['VirusTotal', 'Checks files and URLs using multiple antimalware scanners and blocklists.'],
+              ['Sandbox', 'Executes suspicious files in an isolated environment for behavioral analysis.'],
+            ],
+          },
+          {
+            type: 'tip',
+            text: 'A recently registered domain may be suspicious. Strings analysis may reveal URLs, IPs, malware-related text, or custom signature information.',
+          },
+        ],
+      },
+      {
+        id: 'sandbox-siem-soar',
+        title: 'Sandboxing, SIEM, and SOAR',
+        blocks: [
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Malware Sandboxing',
+          },
+          {
+            type: 'paragraph',
+            text: 'Sandboxing isolates untrusted files in a controlled environment to observe behavior. It can monitor system changes, processes/services, network connections/DNS, system/API calls, file creation/deletion, memory activity, and environment snapshots.',
+          },
+          {
+            type: 'callout',
+            title: 'Isolation',
+            tone: 'warning',
+            text: 'Malware analysis systems should be isolated from the organization’s main network.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Common sandbox platforms: Joe Sandbox, Hybrid Analysis, and Cuckoo Sandbox. Cuckoo Sandbox is open-source and can run on an organization’s own infrastructure.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'SIEM',
+          },
+          {
+            type: 'definition',
+            term: 'SIEM',
+            text: 'Security Information and Event Management collects, aggregates, and correlates security logs and events from multiple sources.',
+          },
+          {
+            type: 'table',
+            headers: ['Capability', 'Meaning'],
+            rows: [
+              ['Aggregation', 'Collects data from different systems.'],
+              ['Correlation', 'Links related events.'],
+              ['Alerting', 'Generates alerts for specified conditions.'],
+              ['Visibility', 'Provides dashboards and centralized views.'],
+              ['Compliance', 'Supports audit and compliance reporting.'],
+              ['Data retention', 'Stores historical data for investigation and forensics.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'SOAR',
+          },
+          {
+            type: 'definition',
+            term: 'SOAR',
+            text: 'Security Orchestration, Automation, and Response automates routine security tasks using playbooks.',
+          },
+          {
+            type: 'pairs',
+            items: [
+              { term: 'Playbook', text: 'A checklist of actions for responding to a specific event.' },
+              { term: 'Runbook', text: 'A highly automated workflow based on a playbook, with defined human decision points.' },
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Case management helps analysts track, document, and manage incidents. Example: SOAR can submit an email attachment to VirusTotal, identify it as malicious, and create a detection signature.',
+          },
+        ],
+      },
+      {
+        id: 'attack-frameworks',
+        title: 'Attack Methodology Frameworks',
+        blocks: [
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Cyber Kill Chain',
+          },
+          {
+            type: 'steps',
+            items: [
+              'Reconnaissance — Gather information about the target.',
+              'Weaponization — Prepare malicious code or an exploit.',
+              'Delivery — Send the weaponized code to the target.',
+              'Exploitation — Execute the code or exploit a vulnerability.',
+              'Installation — Install malware or establish persistence.',
+              'Command and Control (C2) — Establish communication with the attacker.',
+              'Actions on Objectives — Achieve the attacker’s goal, such as data exfiltration.',
+            ],
+          },
+          {
+            type: 'tip',
+            text: 'Detecting an attack early in the kill chain gives defenders more opportunities to stop it.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'MITRE ATT&CK',
+          },
+          {
+            type: 'paragraph',
+            text: 'MITRE ATT&CK is a database of known Tactics, Techniques, and Procedures (TTPs). Techniques have unique IDs, are organized into tactic categories, and help analysts identify/compare threat actor behavior. It does not define a fixed attack sequence.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Diamond Model of Intrusion Analysis',
+          },
+          {
+            type: 'table',
+            headers: ['Feature', 'Meaning'],
+            rows: [
+              ['Adversary', 'The person or group responsible.'],
+              ['Capability', 'Tools and technical abilities used.'],
+              ['Infrastructure', 'Resources used to conduct the attack.'],
+              ['Victim', 'The targeted organization or individual.'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Analysts can pivot between the four features to correlate indicators and investigate an intrusion.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'OSSTMM',
+          },
+          {
+            type: 'paragraph',
+            text: 'The Open Source Security Testing Methodology Manual provides a structured and repeatable approach to security testing, covering operational, physical, wireless, telecommunications, data network security, and compliance/reporting.',
+          },
+        ],
+      },
+      {
+        id: 'email-commands-ueba',
+        title: 'Email, Commands, and Abnormal Activity',
+        blocks: [
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Email Header Analysis',
+          },
+          {
+            type: 'table',
+            headers: ['Field', 'Meaning'],
+            rows: [
+              ['Display From', 'Address displayed to the user.'],
+              ['Envelope From', 'Return address used for rejected messages.'],
+              ['Received From/By', 'Mail servers that processed the message.'],
+            ],
+          },
+          {
+            type: 'tip',
+            text: 'The Display From address can be spoofed. Examine Received headers and authentication results to investigate the actual source.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Suspicious email indicators: malicious scripts/objects, suspicious attachments, double extensions like `invoice.pdf.exe`, disguised links, missing/suspicious signatures, and unexpected sender info. Obtain attachment hashes to identify and search for other instances.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Email Authentication',
+          },
+          {
+            type: 'table',
+            headers: ['Technology', 'Purpose'],
+            rows: [
+              ['SPF', 'DNS TXT record identifying authorized email-sending hosts.'],
+              ['DKIM', 'Uses cryptographic signatures to authenticate message headers and optionally verify message-body integrity.'],
+              ['DMARC', 'Uses SPF and/or DKIM alignment and defines how authentication failures should be handled.'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'DMARC policies may specify none/monitoring, quarantine, or reject. Cousin domains are look-alike domains used to impersonate legitimate organizations; SPF, DKIM, and DMARC do not prevent attackers from registering them.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Frequently Abused Commands',
+          },
+          {
+            type: 'paragraph',
+            text: 'Commands can be legitimate or malicious; investigate in context. Linux: `ssh`, `wget`, `curl`, `telnet`, `ftp`, `arp`/`ss`, `ip`/`ifconfig`, `whoami`, `netstat`. Windows: `netstat`, `ping`, `ipconfig`, `nslookup`, `tasklist`, `net`, `netsh`, `wmic`. PowerShell: `Invoke-WebRequest`, `DownloadString`, `Start-Process`, `Get-WMIObject`, `Get-Process`.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Reverse Shells and Abnormal Activity',
+          },
+          {
+            type: 'definition',
+            term: 'Reverse shell',
+            text: 'A victim system connects back to the attacker’s system to establish shell access, often bypassing restrictions on incoming connections.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Reverse shell commands are highly suspicious and indicate potential unauthorized access, but do not prove the shell successfully connected.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Suspicious account activity: logins outside normal hours, unauthorized system use, unauthorized account creation, unexpected group membership changes, impossible travel.',
+              'Suspicious patterns: known malicious IPs/domains, unusual encrypted communication, abnormal DNS/ICMP, C2-associated ports, suspicious sequences of email → link → executable → outbound connection.',
+            ],
+          },
+          {
+            type: 'definition',
+            term: 'UEBA',
+            text: 'User and Entity Behavior Analytics compares user and machine activity against baselines to identify anomalies; often integrated with SIEM and uses AI/ML to reduce false positives.',
+          },
+        ],
+      },
+      {
+        id: 'practice-questions',
+        title: 'Practice Questions',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Work through the questions without looking at the notes. Pick an answer to check it instantly.',
+          },
+          {
+            type: 'quiz',
+            questions: [
+              {
+                q: 'Which command-line tool is commonly used to capture network packets on Linux?',
+                options: ['VirusTotal', 'tcpdump', 'Whois', 'UEBA'],
+                answer: 1,
+              },
+              {
+                q: 'Which tcpdump switch writes captured packets to a file?',
+                options: ['-r', '-nn', '-w', '-e'],
+                answer: 2,
+              },
+              {
+                q: 'Which tool can reconstruct the contents of a TCP session using the Follow TCP Stream feature?',
+                options: ['Wireshark', 'AbuseIPDB', 'Whois', 'strings'],
+                answer: 0,
+              },
+              {
+                q: 'What is the primary purpose of EDR?',
+                options: [
+                  'Replace all network firewalls',
+                  'Provide endpoint visibility, detection, and response',
+                  'Register domain names',
+                  'Encrypt all email messages',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'Which tool is used to check IP addresses for reported malicious activity?',
+                options: ['OSSTMM', 'Cuckoo Sandbox', 'AbuseIPDB', 'tcpdump'],
+                answer: 2,
+              },
+              {
+                q: 'What does the `strings` command do?',
+                options: [
+                  'Extracts readable characters from binary files',
+                  'Captures network packets',
+                  'Creates DNS records',
+                  'Blocks malicious URLs',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'What is the main purpose of malware sandboxing?',
+                options: ['Store email headers', 'Isolate and analyze suspicious files', 'Register domains', 'Create user accounts'],
+                answer: 1,
+              },
+              {
+                q: 'Which SIEM capability links related events from different systems?',
+                options: ['Retention', 'Visibility', 'Correlation', 'Aggregation'],
+                answer: 2,
+              },
+              {
+                q: 'What is SOAR primarily designed to do?',
+                options: [
+                  'Automate routine security response tasks',
+                  'Replace all endpoint operating systems',
+                  'Register IP addresses',
+                  'Capture only Ethernet packets',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'What is the second phase of the Cyber Kill Chain?',
+                options: ['Delivery', 'Reconnaissance', 'Weaponization', 'Exploitation'],
+                answer: 2,
+              },
+              {
+                q: 'Which framework provides a database of known threat actor TTPs?',
+                options: ['OSSTMM', 'MITRE ATT&CK', 'Diamond Model', 'Cyber Kill Chain'],
+                answer: 1,
+              },
+              {
+                q: 'Which four features are central to the Diamond Model?',
+                options: [
+                  'Detection, response, recovery, reporting',
+                  'Reconnaissance, delivery, exploitation, installation',
+                  'User, process, file, registry',
+                  'Adversary, capability, infrastructure, victim',
+                ],
+                answer: 3,
+              },
+              {
+                q: 'What is the primary purpose of OSSTMM?',
+                options: [
+                  'Provide a structured methodology for security testing',
+                  'Authenticate email using cryptographic signatures',
+                  'Analyze packet captures',
+                  'Automate incident response',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'Which email header field identifies the mail servers that processed a message?',
+                options: ['Display From', 'Subject', 'Received From/By', 'MIME-Version'],
+                answer: 2,
+              },
+              {
+                q: 'Which DNS record identifies hosts authorized to send email for a domain?',
+                options: ['DKIM', 'SPF', 'DMARC', 'MX'],
+                answer: 1,
+              },
+              {
+                q: 'Which email authentication technology uses a cryptographic signature?',
+                options: ['SPF', 'DMARC', 'Whois', 'DKIM'],
+                answer: 3,
+              },
+              {
+                q: 'Which technology specifies how SPF/DKIM authentication failures should be handled?',
+                options: ['DMARC', 'FTP', 'ICMP', 'OSSTMM'],
+                answer: 0,
+              },
+              {
+                q: 'What is a reverse shell?',
+                options: [
+                  'A system blocking all outbound traffic',
+                  'An attacker sending an email to a victim',
+                  'A victim system connecting back to an attacker to establish shell access',
+                  'A tool that captures packet headers',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'What does impossible travel indicate?',
+                options: [
+                  'A user has changed their password',
+                  'Login locations that cannot realistically be reached within the recorded time',
+                  'A computer has no network connection',
+                  'A domain has expired',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'What is the main purpose of UEBA?',
+                options: [
+                  'Capture network packets',
+                  'Authenticate email domains',
+                  'Scan files using antivirus engines',
+                  'Identify anomalous user and entity behavior against baselines',
+                ],
+                answer: 3,
+              },
+            ],
+          },
+          {
+            type: 'remember',
+            items: [
+              'tcpdump/Wireshark capture packets; `-w` writes, `-r` reads, `-nn` numeric addresses/ports.',
+              'EDR = endpoint visibility/investigation; Sandbox isolates suspicious files; Cuckoo is open-source.',
+              'SIEM aggregates/correlates/alerts/retains; SOAR automates playbooks/runbooks.',
+              'Kill Chain: Recon → Weaponization → Delivery → Exploitation → Installation → C2 → Actions on Objectives.',
+              'MITRE ATT&CK = TTPs; Diamond Model = Adversary, Capability, Infrastructure, Victim; OSSTMM = security testing methodology.',
+              'SPF authorized senders, DKIM cryptographic signature, DMARC failure handling; Display From can be spoofed.',
+              'Reverse shell = victim connects back to attacker; UEBA detects baseline anomalies; investigate suspicious commands in context.',
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Exam priority',
+            tone: 'success',
+            text: 'Focus on packet capture tools/switches, EDR vs. antivirus, sandboxing/SIEM/SOAR, Kill Chain/ATT&CK/Diamond/OSSTMM, email auth (SPF/DKIM/DMARC), reverse shells, and UEBA.',
+          },
+        ],
+      },
+    ],
   },
   {
     id: 11,
