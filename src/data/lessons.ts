@@ -5852,12 +5852,445 @@ export const lessons: Lesson[] = [
   },
   {
     id: 11,
-    slug: 'risk-management-governance',
-    title: 'Risk Management & Governance',
-    subtitle: 'Assess, treat and communicate organizational risk.',
-    status: 'coming',
-    minutes: 0,
-    sections: [],
+    slug: 'malicious-activity-analysis',
+    title: 'Analyzing Potentially Malicious Activity',
+    subtitle:
+      'Identify network, host, and user attack indicators, and use vulnerability assessment tools to investigate suspicious activity.',
+    objective: '2.2, 2.4',
+    status: 'available',
+    minutes: 30,
+    cheatSheet: [
+      'NET    DDoS/botnet/spikes · Beaconing to C2 · ARP poisoning · scan vs sweep',
+      'HOST   CPU/memory in context · staging/ADS · lsass/scheduled tasks · priv esc',
+      'EXFIL  HTTP/DNS/FTP/SSH/VPN/USB · unusual DNS TXT/MX/CNAME/NULL/TCP',
+      'TOOLS  Nmap -sn/-sS/-sT/-sV/-sC · Nessus/OpenVAS/Qualys · Maltego/Recon-ng',
+    ],
+    sections: [
+      {
+        id: 'network-indicators',
+        title: 'Network Attack Indicators',
+        blocks: [
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Traffic Spikes and DDoS',
+          },
+          {
+            type: 'paragraph',
+            text: 'A traffic spike is a sudden increase in network traffic. DDoS attacks use botnets to overwhelm targets; worm activity can saturate switches/router interfaces; reflection/amplification attacks spoof victim IPs to generate large responses (DNS/NTP commonly abused). DDoS may distract IR teams from another attack.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Mitigation: analyze logs in real time, block suspicious traffic with black holes/sinkholes, use IP reputation/geolocation, and use cloud-based DDoS protection.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Beaconing and C&C',
+          },
+          {
+            type: 'definition',
+            term: 'Beaconing',
+            text: 'Regular communication from an infected host to a command-and-control (C&C) server.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Indicators include suspicious domains/IPs, timing, connection frequency, and packet size. Attackers may use DGAs and fast-flux DNS; random timing makes detection harder.',
+          },
+          {
+            type: 'table',
+            headers: ['C&C Channel', 'Notes'],
+            rows: [
+              ['IRC', 'Easy to detect; generally should be blocked.'],
+              ['HTTP/HTTPS', 'Common; hard to distinguish malicious traffic, especially HTTPS.'],
+              ['DNS', 'Commands in unusual, long, repeated, or fragmented queries.'],
+              ['Social media', 'Commands hidden in profiles, messages, or hashtags.'],
+              ['Media/document files', 'Commands embedded in metadata.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Irregular Communication and ARP Poisoning',
+          },
+          {
+            type: 'paragraph',
+            text: 'Compare traffic against normal baselines. Investigate unusual peer-to-peer communication, protocols, packet sizes, and timing.',
+          },
+          {
+            type: 'definition',
+            term: 'ARP spoofing/poisoning',
+            text: 'Maps an IP address to an incorrect MAC address. Excessive ARP traffic may indicate poisoning; `arp -a` displays the local ARP cache.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Rogue Devices, Scans, and Shells',
+          },
+          {
+            type: 'paragraph',
+            text: 'Rogue devices include network taps, rogue WAPs, unauthorized servers/software, wired/wireless clients, VMs, and smart appliances/IoT. Detect via physical inspection, network mapping/host discovery, wireless monitoring, packet sniffing/traffic analysis, NAC, and IDS.',
+          },
+          {
+            type: 'pairs',
+            items: [
+              { term: 'Scan', text: 'Probes a host, often to identify open ports and services.' },
+              { term: 'Sweep', text: 'Probes a range of IP addresses to discover hosts.' },
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Unauthorized scans should be investigated; sparse scanning may evade detection. Well-known ports 0–1023, registered 1024–49151, dynamic/private 49152–65535. A persistent unknown port or mismatched application protocol may indicate malicious activity.',
+          },
+          {
+            type: 'pairs',
+            items: [
+              { term: 'Shell', text: 'Attacker connects to a listening port on the compromised system.' },
+              { term: 'Reverse shell', text: 'Compromised system connects back to the attacker; often exploits weak outbound filtering.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'host-indicators',
+        title: 'Host Attack Indicators',
+        blocks: [
+          {
+            type: 'heading',
+            level: 3,
+            text: 'CPU, Memory, and File System',
+          },
+          {
+            type: 'paragraph',
+            text: 'High CPU or memory usage can indicate suspicious activity, but it is not proof of malware. Analyze individual processes and compare with normal behavior. Windows: Task Manager, Performance Monitor. Linux: `free` (memory), `top` (live process/resource), `htop` (enhanced).',
+          },
+          {
+            type: 'paragraph',
+            text: 'Data staging locations: temporary files/folders, user profiles, log files, Alternate Data Streams (ADS), Recycle Bin. Files may be compressed or encrypted before exfiltration.',
+          },
+          {
+            type: 'table',
+            headers: ['Command/Tool', 'Purpose'],
+            rows: [
+              ['dir /AH', 'Display hidden files (Windows).'],
+              ['dir /Q', 'Display file ownership (Windows).'],
+              ['dir /R', 'Display alternate data streams (Windows).'],
+              ['lsof', 'Lists open files and related process/network information (Linux).'],
+              ['df', 'Disk usage across mounted file systems (Linux).'],
+              ['du', 'Disk usage by directory (Linux).'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Unauthorized Software and Changes',
+          },
+          {
+            type: 'list',
+            items: [
+              'Known malware or unauthorized attack tools.',
+              'Unexpected server software on workstations.',
+              'New/modified scheduled tasks (Windows Event ID 4698 created/modified, 4700 enabled/disabled).',
+              'Unexpected files/folders, deleted logs or temp files.',
+              'Security-related registry changes.',
+              'Unauthorized account or group changes.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Process Analysis',
+          },
+          {
+            type: 'paragraph',
+            text: 'Windows: Process Explorer/Process Monitor for detailed monitoring, `tasklist` lists processes, `taskkill` terminates, PE Explorer examines executable structure/DLLs/APIs. Critical processes: `System` (PID 4), `smss.exe`, `csrss.exe`, `wininit.exe`, `services.exe`, `lsass.exe` (security policies/logons/access tokens). Multiple copies or unexpected locations may indicate malware.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Linux: `systemd` commonly PID 1, `pstree` shows parent-child relationships, `ps` lists process info, `ps -A`/`ps -e` lists all processes.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Privilege Escalation and Data Exfiltration',
+          },
+          {
+            type: 'definition',
+            term: 'Privilege escalation',
+            text: 'Gives a user higher-level access than authorized. Monitor unauthorized sessions, repeated failed logons, new accounts, guest account usage, off-hours access, and changes to policies/permissions/group membership.',
+          },
+          {
+            type: 'definition',
+            term: 'Data exfiltration',
+            text: 'Unauthorized transfer of sensitive information outside an organization.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Common methods: HTTP/HTTPS file sharing, SQL injection/database web services, DNS tunneling, FTP/IM/P2P/email, SSH/VPN tunnels, USB/physical theft. Suspicious DNS indicators include unusual record types (TXT, MX, CNAME, NULL) or DNS over TCP from client workstations.',
+          },
+        ],
+      },
+      {
+        id: 'vulnerability-tools',
+        title: 'Vulnerability Assessment Tools',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Tool', 'Key Points'],
+            rows: [
+              ['Nessus', 'Commercial scanner; uses plug-ins; NASL for custom plug-ins; rescan after patching to verify remediation.'],
+              ['OpenVAS', 'Open-source scanner maintained by Greenbone; designed for Linux.'],
+              ['Qualys', 'Cloud-based vulnerability management; uses sensors/agents/appliances/VMs; supports network and web app scanning.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Nmap',
+          },
+          {
+            type: 'paragraph',
+            text: 'Open-source, cross-platform scanner for host discovery, port scanning, and fingerprinting.',
+          },
+          {
+            type: 'table',
+            headers: ['Option', 'Purpose'],
+            rows: [
+              ['-sn', 'Host discovery; skips port scanning.'],
+              ['-sS', 'TCP SYN/half-open scan.'],
+              ['-sT', 'TCP connect scan.'],
+              ['-sN / -sF / -sX', 'TCP Null / FIN / Xmas scans.'],
+              ['-sU', 'UDP scan.'],
+              ['-p', 'Specify port or port range.'],
+              ['-sV', 'Service/version detection.'],
+              ['-A', 'OS detection and version discovery.'],
+              ['-sC / --script', 'Run default scripts / specify scripts.'],
+              ['-oN / -oX / -oG', 'Normal / XML / Grepable output.'],
+            ],
+          },
+          {
+            type: 'table',
+            headers: ['Port State', 'Meaning'],
+            rows: [
+              ['Open', 'Application accepts connections.'],
+              ['Closed', 'Port responds, but no application is listening.'],
+              ['Filtered', 'Firewall/filter prevents reliable probing.'],
+              ['Unfiltered', 'Port can be probed, but open/closed status is unknown.'],
+              ['Open|Filtered', 'Cannot determine whether open or filtered.'],
+              ['Closed|Filtered', 'Cannot determine whether closed or filtered.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Social Engineering and URL Obfuscation',
+          },
+          {
+            type: 'pairs',
+            items: [
+              { term: 'Pretexting', text: 'Creating a false scenario to deceive a victim.' },
+              { term: 'Baiting', text: 'Offering a reward or using curiosity to encourage an unsafe action.' },
+              { term: 'Phishing', text: 'Malicious links or attachments delivered through messages.' },
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'URL obfuscation: shorteners, QR codes, doppelganger domains, character swapping, URL encoding, Base64 encoding, redirects. Always inspect suspicious URLs without directly clicking them.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Additional Tools',
+          },
+          {
+            type: 'table',
+            headers: ['Tool', 'Purpose'],
+            rows: [
+              ['Angry IP Scanner', 'Quickly identifies network devices.'],
+              ['Maltego', 'Visualizes relationships between entities using transforms.'],
+              ['Metasploit', 'Exploits vulnerabilities to validate risk.'],
+              ['Recon-ng', 'Web-based reconnaissance and external footprint collection.'],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'practice-questions',
+        title: 'Practice Questions',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Work through the questions without looking at the notes. Pick an answer to check it instantly.',
+          },
+          {
+            type: 'quiz',
+            questions: [
+              {
+                q: 'Which type of malware commonly causes high volumes of traffic that saturate switches and router interfaces?',
+                options: ['Trojan', 'Worm', 'Spyware', 'Rootkit'],
+                answer: 1,
+              },
+              {
+                q: 'What is beaconing?',
+                options: [
+                  'A host scanning a range of IP addresses',
+                  'A server sending email to users',
+                  'An infected host periodically communicating with a C&C server',
+                  'A firewall blocking inbound traffic',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'Which attack uses a spoofed victim IP address to make multiple servers send traffic to the victim?',
+                options: ['Reflection/amplification attack', 'ARP poisoning', 'Privilege escalation', 'Phishing'],
+                answer: 0,
+              },
+              {
+                q: 'Which technique can help detect suspicious beaconing activity?',
+                options: [
+                  'Checking only file extensions',
+                  'Monitoring session metadata, timing, and packet sizes',
+                  'Disabling all DNS traffic',
+                  'Reviewing only CPU temperature',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'What is the purpose of a rogue device detection process?',
+                options: [
+                  'Identify and remove unauthorized devices',
+                  'Increase network bandwidth',
+                  'Automatically update all applications',
+                  'Encrypt all network traffic',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'Which technology helps prevent unauthorized devices from connecting to a network through controlled network access?',
+                options: ['URL encoding', '802.1x', 'NTP', 'FTP'],
+                answer: 1,
+              },
+              {
+                q: 'What is the difference between a scan and a sweep?',
+                options: [
+                  'A scan discovers users; a sweep discovers files',
+                  'A scan targets a host; a sweep probes a range of IP addresses',
+                  'A scan is always malicious; a sweep is always authorized',
+                  'A scan examines memory; a sweep examines disk space',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'Which statement describes a reverse shell?',
+                options: [
+                  'The attacker connects to a listening port on the victim',
+                  'The victim connects back to a listening port on the attacker',
+                  'The victim blocks all outbound connections',
+                  'The attacker scans only UDP ports',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'Which Linux command provides a live view of running processes and resource usage?',
+                options: ['df', 'du', 'top', 'lsof'],
+                answer: 2,
+              },
+              {
+                q: 'Which Linux command lists files currently open by processes?',
+                options: ['lsof', 'free', 'pstree', 'df'],
+                answer: 0,
+              },
+              {
+                q: 'Which Windows command switch displays alternate data streams?',
+                options: ['dir /AH', 'dir /Q', 'dir /R', 'dir /S'],
+                answer: 2,
+              },
+              {
+                q: 'Which Windows event ID indicates that a scheduled task was created or modified?',
+                options: ['4700', '4698', '4624', '4688'],
+                answer: 1,
+              },
+              {
+                q: 'Which Windows process is responsible for enforcing security policies and managing user logons?',
+                options: ['csrss.exe', 'smss.exe', 'services.exe', 'lsass.exe'],
+                answer: 3,
+              },
+              {
+                q: 'What is privilege escalation?',
+                options: [
+                  'Reducing network bandwidth',
+                  'Gaining higher-level access than the current account is authorized to have',
+                  'Encrypting a file before transmission',
+                  'Blocking a suspicious IP address',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'Which DNS activity may indicate possible data exfiltration from a client workstation?',
+                options: [
+                  'Normal A record queries over UDP',
+                  'Requests for unusual record types or DNS over TCP',
+                  'Normal DNS caching',
+                  'A single successful DNS lookup',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'Which vulnerability scanner is open-source and maintained by Greenbone?',
+                options: ['Nessus', 'Qualys', 'OpenVAS', 'Metasploit'],
+                answer: 2,
+              },
+              {
+                q: 'Which Nmap option skips port scanning and performs host discovery?',
+                options: ['-sn', '-sS', '-sV', '-sU'],
+                answer: 0,
+              },
+              {
+                q: 'Which Nmap option performs service and version detection?',
+                options: ['-sT', '-sV', '-sN', '-oX'],
+                answer: 1,
+              },
+              {
+                q: 'What does an Nmap port state of **filtered** generally mean?',
+                options: [
+                  'An application is accepting connections',
+                  'The port is definitely closed',
+                  'A firewall or filter prevents reliable probing',
+                  'The port is using a standard protocol',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'Which tool is primarily used to visualize relationships among entities during an investigation?',
+                options: ['Angry IP Scanner', 'Nmap', 'Recon-ng', 'Maltego'],
+                answer: 3,
+              },
+            ],
+          },
+          {
+            type: 'remember',
+            items: [
+              'DDoS uses botnets; worms saturate interfaces; reflection/amplification spoofs victim IPs.',
+              'Beaconing = regular C2 communication; DGAs/fast-flux/random timing evade detection.',
+              'ARP poisoning maps IP to wrong MAC; scan targets a host, sweep targets a range.',
+              'Reverse shell: victim connects back to attacker; often bypasses weak outbound filtering.',
+              'High CPU/memory is suspicious in context; dir /R shows ADS; lsof lists open files; df/du disk usage.',
+              'Event 4698 task created/modified, 4700 enabled/disabled; lsass.exe handles logons/security policies.',
+              'Nmap: -sn discovery, -sS SYN, -sT connect, -sV version, -sC default scripts; filtered = probing blocked.',
+              'OpenVAS is Greenbone/open-source; Maltego visualizes relationships; Recon-ng web recon; rescan after remediation.',
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Exam priority',
+            tone: 'success',
+            text: 'Focus on DDoS/beaconing/C2 channels, ARP poisoning, scan vs. sweep, reverse shells, host/process indicators, ADS/scheduled task event IDs, Nmap options/port states, and tool purposes (Nessus/OpenVAS/Qualys/Maltego/Recon-ng).',
+          },
+        ],
+      },
+    ],
   },
   {
     id: 12,
