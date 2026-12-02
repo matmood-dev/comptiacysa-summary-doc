@@ -6294,12 +6294,320 @@ export const lessons: Lesson[] = [
   },
   {
     id: 12,
-    slug: 'compliance-frameworks',
-    title: 'Compliance & Frameworks',
-    subtitle: 'Navigate laws, regulations and security frameworks.',
-    status: 'coming',
-    minutes: 0,
-    sections: [],
+    slug: 'application-vulnerability-assessment',
+    title: 'Understanding Application Vulnerability Assessment',
+    subtitle:
+      'Analyze web application scanners, debuggers, and cloud assessment tools to identify and evaluate application vulnerabilities.',
+    objective: '2.2',
+    status: 'available',
+    minutes: 20,
+    cheatSheet: [
+      'WEB    Burp/ZAP intercept proxy · Nikto CLI HTTP scan · Arachni forms/JS/JSON/XML',
+      'DEBUG  Immunity Debugger (x86/x64/ARM) · GDB memory/stack/source',
+      'CLOUD  ScoutSuite multi-cloud · Prowler AWS audit · Pacu AWS exploitation',
+      'SAFE   Least privilege · check CSP acceptable use · shared responsibility',
+    ],
+    sections: [
+      {
+        id: 'web-app-scanners',
+        title: 'Web Application Scanners',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Application vulnerability assessment identifies, classifies, and helps remediate weaknesses in applications and cloud environments. Specialized tools are important because general scanners may miss application-specific vulnerabilities.',
+          },
+          {
+            type: 'table',
+            headers: ['Tool', 'Main Purpose / Capabilities'],
+            rows: [
+              ['Burp Suite', 'Intercepting proxy for analyzing/manipulating web traffic; supports fuzzing, password attacks, injection attacks, and vulnerability scanning.'],
+              ['OWASP ZAP', 'Open-source web application scanner with intercepting proxy, automated scanning, API testing, and plugins.'],
+              ['Nikto', 'Command-line scanner that identifies HTTP server types, outdated software, configuration errors, and web vulnerabilities.'],
+              ['Arachni', 'Open-source web scanner that tests forms, JavaScript, JSON, XML, and links for vulnerabilities.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Burp Suite',
+          },
+          {
+            type: 'list',
+            items: [
+              '**Intercepting Proxy:** Captures communication between browser and web application.',
+              '**Proxy Intercept:** Inspect and modify requests before forwarding.',
+              '**Intruder:** Automates testing of different inputs to identify potentially vulnerable elements.',
+              '**Community Edition:** Free but feature-restricted; **Professional:** subscription with advanced automated features.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'OWASP ZAP, Nikto, and Arachni',
+          },
+          {
+            type: 'paragraph',
+            text: 'OWASP ZAP is an open-source Burp alternative: intercepts/modifies requests and responses, active scanner for SQLi/XSS, API testing, add-ons/plugins, detailed reports/alerts.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Nikto is a command-line web scanner that identifies HTTP server types, web apps, outdated software, and configuration problems. Basic command: `nikto -h`.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Arachni is an open-source web scanner (CLI/GUI) that tests for SQLi, XSS, CSRF, directory traversal, and file inclusion. It categorizes findings as High/Medium/Low/Informational and reports affected location, input, HTTP request, and server response.',
+          },
+        ],
+      },
+      {
+        id: 'debuggers',
+        title: 'Application Debuggers',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Debuggers help analysts inspect how software operates internally. They are particularly useful for malware analysis and reverse engineering.',
+          },
+          {
+            type: 'table',
+            headers: ['Debugger', 'Important Capabilities'],
+            rows: [
+              ['Immunity Debugger', 'Memory analysis, breakpoints, process analysis, runtime patching, code tracing, and Python scripting. Supports x86, x64, and ARM.'],
+              ['GNU Debugger (GDB)', 'Debugs C, C++, and Fortran programs; inspects memory, stack traces, and source code. Supports user-space and kernel-space debugging.'],
+            ],
+          },
+          {
+            type: 'tip',
+            text: 'A scanner identifies vulnerabilities; a debugger examines program behavior and internal operations.',
+          },
+        ],
+      },
+      {
+        id: 'cloud-assessment',
+        title: 'Cloud Infrastructure Assessment Tools',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Cloud assessment tools identify vulnerabilities in cloud applications, infrastructure, and configurations. Cloud environments add complexity because security responsibilities are shared between the CSP and customer.',
+          },
+          {
+            type: 'table',
+            headers: ['Tool', 'Main Purpose'],
+            rows: [
+              ['ScoutSuite', 'Open-source cloud security auditing tool supporting AWS, Azure, and GCP.'],
+              ['Prowler', 'Cloud auditing tool designed specifically for AWS.'],
+              ['Pacu', 'AWS exploitation framework used to evaluate how cloud credentials, APIs, permissions, and services could be abused.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'ScoutSuite',
+          },
+          {
+            type: 'list',
+            items: [
+              'Supports AWS, Azure, and GCP.',
+              'Collects information through API calls.',
+              'Identifies VMs, storage containers, IAM accounts, data, and firewall ACLs.',
+              'Categorizes findings by severity and generates detailed HTML reports.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Prowler and Pacu',
+          },
+          {
+            type: 'paragraph',
+            text: 'Prowler is AWS-only: detects misconfigurations/weaknesses, weak passwords, unpatched systems, insecure protocols; supports CIS Benchmarks for AWS and regulatory compliance checks.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Pacu is an AWS exploitation framework: tests how cloud access credentials and permissions could be abused, includes modules for exploiting APIs and VM instances, and helps penetration testers evaluate potential unauthorized access.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Important Cloud Assessment Considerations',
+          },
+          {
+            type: 'list',
+            items: [
+              '**Least privilege:** Scanning account should have only permissions necessary for the assessment.',
+              '**API access:** ScoutSuite and Prowler collect cloud configuration information using API access.',
+              '**Provider permission:** Review CSP acceptable use policy before scanning. ScoutSuite/Prowler use API access and do not require permission per the lesson; Pacu is more likely to require approval.',
+              '**Shared responsibility:** Security responsibilities are divided between customer and CSP; cloud is not automatically more secure than on-premises.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'practice-questions',
+        title: 'Practice Questions',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Work through the questions without looking at the notes. Pick an answer to check it instantly.',
+          },
+          {
+            type: 'quiz',
+            questions: [
+              {
+                q: 'Which tool is widely used as an intercepting proxy to analyze and manipulate web application traffic?',
+                options: ['Nikto', 'Burp Suite', 'ScoutSuite', 'Prowler'],
+                answer: 1,
+              },
+              {
+                q: 'What is the primary purpose of an intercepting proxy?',
+                options: [
+                  'Encrypting cloud storage',
+                  'Monitoring CPU usage',
+                  'Capturing and modifying communication between a browser and web application',
+                  'Managing user permissions',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'Which Burp Suite feature automates input testing to identify potentially vulnerable elements?',
+                options: ['Intruder', 'Dashboard', 'Scanner report', 'Browser history'],
+                answer: 0,
+              },
+              {
+                q: 'Which statement correctly describes OWASP ZAP?',
+                options: [
+                  'It is an AWS-only exploitation framework.',
+                  'It is a commercial debugger.',
+                  'It is a command-line HTTP server scanner only.',
+                  'It is an open-source web application testing tool.',
+                ],
+                answer: 3,
+              },
+              {
+                q: 'Which tool is primarily a command-line web server vulnerability scanner?',
+                options: ['GDB', 'Nikto', 'Immunity Debugger', 'Pacu'],
+                answer: 1,
+              },
+              {
+                q: 'Which command performs a basic Nikto scan?',
+                options: ['nikto -h', 'nmap -sV', 'prowler -h', 'burp -scan'],
+                answer: 0,
+              },
+              {
+                q: 'Which scanner tests HTML forms, JavaScript forms, JSON, XML, and links?',
+                options: ['ScoutSuite', 'Nikto', 'Arachni', 'Prowler'],
+                answer: 2,
+              },
+              {
+                q: 'Which tool is designed for reverse engineering and supports x86, x64, and ARM architectures?',
+                options: ['Nikto', 'Prowler', 'OWASP ZAP', 'Immunity Debugger'],
+                answer: 3,
+              },
+              {
+                q: 'What does GNU Debugger (GDB) allow analysts to inspect?',
+                options: [
+                  'Cloud IAM policies only',
+                  'Memory, stack traces, and application source code',
+                  'HTTP server configurations only',
+                  'Firewall ACLs only',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'What is the main purpose of application debuggers in malware analysis?',
+                options: [
+                  'To inspect how malware operates internally',
+                  'To manage cloud accounts',
+                  'To scan network ports',
+                  'To generate compliance reports',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'Which cloud assessment tool supports AWS, Azure, and GCP?',
+                options: ['Prowler', 'Pacu', 'ScoutSuite', 'Nikto'],
+                answer: 2,
+              },
+              {
+                q: 'Which cloud auditing tool is specifically designed for AWS?',
+                options: ['ScoutSuite', 'Prowler', 'Arachni', 'Burp Suite'],
+                answer: 1,
+              },
+              {
+                q: 'Which tool is an AWS exploitation framework?',
+                options: ['GDB', 'Nikto', 'ScoutSuite', 'Pacu'],
+                answer: 3,
+              },
+              {
+                q: 'How does ScoutSuite collect cloud platform information?',
+                options: ['Through API calls', 'Through physical network cables', 'Through browser cookies only', 'Through email headers'],
+                answer: 0,
+              },
+              {
+                q: 'What type of report does ScoutSuite generate?',
+                options: ['Audio report', 'CSV-only report', 'HTML report', 'Video report'],
+                answer: 2,
+              },
+              {
+                q: 'What is the principle of least privilege?',
+                options: [
+                  'Give every scanner administrator access.',
+                  'Give accounts only the permissions necessary to perform their tasks.',
+                  'Disable all cloud accounts.',
+                  'Allow unrestricted access to cloud services.',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'Which tool can evaluate AWS infrastructure against CIS Benchmarks?',
+                options: ['Prowler', 'Arachni', 'Immunity Debugger', 'Nikto'],
+                answer: 0,
+              },
+              {
+                q: 'Before scanning cloud hosts and services, what should an organization review?',
+                options: [
+                  "The application's color scheme",
+                  'The operating system wallpaper',
+                  "The browser's history",
+                  "The cloud service provider's acceptable use policy",
+                ],
+                answer: 3,
+              },
+              {
+                q: 'Which statement about cloud security is correct?',
+                options: [
+                  'Cloud infrastructure is always more secure than on-premises infrastructure.',
+                  'Customers have no security responsibilities in cloud environments.',
+                  'Security responsibilities are divided between the provider and customer.',
+                  'Cloud environments do not require vulnerability assessments.',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'An analyst needs to inspect how a suspicious executable operates internally, including its memory and execution behavior. Which type of tool is most appropriate?',
+                options: ['Cloud auditing tool', 'Application debugger', 'HTTP server scanner', 'Network discovery scanner'],
+                answer: 1,
+              },
+            ],
+          },
+          {
+            type: 'remember',
+            items: [
+              'Burp Suite = intercepting proxy/web testing; Burp Intruder automates input testing; ZAP is open-source alternative.',
+              'Nikto = CLI HTTP/web server scanner (`nikto -h`); Arachni tests forms, JS, JSON, XML, links.',
+              'Immunity Debugger supports x86/x64/ARM and reverse engineering; GDB inspects memory, stack traces, source.',
+              'ScoutSuite = multi-cloud (AWS/Azure/GCP), API-based, HTML reports; Prowler = AWS-only audit/CIS; Pacu = AWS exploitation framework.',
+              'Least privilege for scan accounts; review CSP acceptable use policy; shared responsibility - cloud not automatically more secure.',
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Exam priority',
+            tone: 'success',
+            text: 'Know tool-purpose distinctions: Burp/ZAP/Nikto/Arachni, Immunity Debugger vs. GDB, ScoutSuite vs. Prowler vs. Pacu, and cloud assessment considerations (least privilege, API access, CSP permission, shared responsibility).',
+          },
+        ],
+      },
+    ],
   },
   {
     id: 13,
