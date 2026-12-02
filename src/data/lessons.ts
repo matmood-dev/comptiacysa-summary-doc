@@ -3819,12 +3819,543 @@ export const lessons: Lesson[] = [
   },
   {
     id: 7,
-    slug: 'incident-detection-analysis',
-    title: 'Incident Detection & Analysis',
-    subtitle: 'Detect, scope and triage security incidents.',
-    status: 'coming',
-    minutes: 0,
-    sections: [],
+    slug: 'vulnerability-reporting',
+    title: 'Communicating Vulnerability Information',
+    subtitle:
+      'Report vulnerabilities effectively, prioritize risk, track KPIs, plan remediation actions, and understand inhibitors that delay fixes.',
+    objective: '4.1, 2.5',
+    status: 'available',
+    minutes: 25,
+    cheatSheet: [
+      'REPORT  Dashboard live · Summary for leadership · Detailed for remediation',
+      'PRIORITY Critical/actively exploited/zero-day need focused attention',
+      'KPI     Measure goals; SLO = measurable, achievable, realistic, flexible target',
+      'BLOCKER MoU usually nonbinding · SLA legally binding, can block remediation',
+    ],
+    sections: [
+      {
+        id: 'vulnerability-reporting',
+        title: 'Vulnerability Management Reporting',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Vulnerability management reporting identifies, assesses, and communicates security risks so teams can remediate them before attackers exploit them.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Increased awareness of vulnerabilities.',
+              'Improved incident response.',
+              'Improved security posture.',
+              'Better compliance with laws, regulations, and standards.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Types of Vulnerability Reports',
+          },
+          {
+            type: 'table',
+            headers: ['Report Type', 'Purpose'],
+            rows: [
+              ['Vulnerability Management Dashboard', 'Live view of critical data using charts, graphs, and status indicators.'],
+              ['Vulnerability Summary Report', 'High-level overview for leadership and compliance managers.'],
+              ['Detailed Vulnerability Report', 'Granular vulnerability details for individual systems and applications, including remediation steps.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Report Formats',
+          },
+          {
+            type: 'table',
+            headers: ['Format', 'Common Use'],
+            rows: [
+              ['Plain Text', 'Simple, searchable, useful for command-line tools.'],
+              ['CSV', 'Sharing and importing structured data.'],
+              ['XML', 'Standardized data exchange.'],
+              ['HTML', 'Visually appealing reports viewed in a browser.'],
+              ['PDF', 'Easy to print and distribute.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Reporting Best Practices',
+          },
+          {
+            type: 'list',
+            items: [
+              'Use appropriate tools based on reporting needs.',
+              'Be consistent and generate reports regularly.',
+              'Use consistent formats and color-coding.',
+              'Focus on critical information.',
+              'Automate reporting processes where possible.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Vulnerability Report Content',
+          },
+          {
+            type: 'list',
+            items: [
+              'Type of vulnerability.',
+              'Number of instances.',
+              'Affected systems.',
+              'Risk levels.',
+              'Recommended remediation.',
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Why vulnerabilities reappear',
+            tone: 'warning',
+            text: 'Inaccurate asset inventories or misconfigured scans can cause previously fixed vulnerabilities to reappear. Common problems include invalid credentials, incorrect scan settings, invalid hostnames/IP addresses, and assets missing from scan scope.',
+          },
+        ],
+      },
+      {
+        id: 'risk-prioritization',
+        title: 'Risk Scores and Prioritization',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Risk scores help organizations prioritize vulnerabilities based on severity, potential impact, likelihood of exploitation, and the number and nature of vulnerabilities.',
+          },
+          {
+            type: 'callout',
+            title: 'Focus attention',
+            tone: 'warning',
+            text: 'Critical, actively exploited, and zero-day vulnerabilities require focused attention. Track them on dashboards and prepare incident response plans in case exploitation is detected.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Mitigations',
+          },
+          {
+            type: 'table',
+            headers: ['Mitigation', 'Meaning'],
+            rows: [
+              ['Patch', 'Apply a vendor security update.'],
+              ['Temporary workaround', 'Use an alternative mitigation until a patch is available.'],
+              ['Permanent workaround', 'Address an unpatchable vulnerability through an alternative solution.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Top N Lists',
+          },
+          {
+            type: 'paragraph',
+            text: 'Top 5, Top 10, or Top 20 lists highlight important trends or activities, such as top external IP connections, top malware alerts by user, top traffic volume by device, or top protocols by volume. They are useful for dashboards.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Compliance Reports',
+          },
+          {
+            type: 'table',
+            headers: ['Type', 'Purpose'],
+            rows: [
+              ['Regulatory Compliance Report', 'Demonstrates compliance with applicable laws, regulations, or contractual requirements.'],
+              ['Internal Compliance Report', 'Evaluates internal security practices, configurations, accounts, and procedures.'],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'kpis-slos',
+        title: 'Key Performance Indicators (KPIs) and SLOs',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'KPIs measure progress toward security goals and help determine the effectiveness of cybersecurity programs. They can measure prevention, detection, and response.',
+          },
+          {
+            type: 'table',
+            headers: ['KPI', 'What It Measures'],
+            rows: [
+              ['Incidents', 'Number of security incidents.'],
+              ['Detection Time', 'Average time required to detect incidents.'],
+              ['Indicators of Compromise (IoCs)', 'Number of IoCs identified or present in the environment.'],
+              ['Threats', 'Number of known and identified threats.'],
+              ['Risk Assessment', 'Results of organizational risk assessments.'],
+              ['Resource Allocation', 'Percentage of resources allocated to security functions.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'KPI Measurement',
+          },
+          {
+            type: 'pairs',
+            items: [
+              { term: 'Manual tracking', text: 'Employees enter data manually.' },
+              { term: 'Automated tracking', text: 'Systems collect data from SIEMs, vulnerability scanners, patch management systems, and monitoring tools.' },
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'KPI Challenges',
+          },
+          {
+            type: 'list',
+            items: [
+              'Incident classification can be subjective.',
+              'False positives can distort results.',
+              'Inaccurate threat data.',
+              'Irrelevant metrics.',
+              'Complex data that is difficult to interpret.',
+            ],
+          },
+          {
+            type: 'tip',
+            text: 'KPIs should be relevant to the organization’s cybersecurity goals.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Service Level Objectives (SLOs)',
+          },
+          {
+            type: 'definition',
+            term: 'SLO',
+            text: 'A measurable performance target for security operations.',
+          },
+          {
+            type: 'list',
+            items: ['Measurable.', 'Achievable.', 'Realistic.', 'Flexible and adaptable.'],
+          },
+        ],
+      },
+      {
+        id: 'action-plans',
+        title: 'Action Plans',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Action plans provide direction and focus to achieve security goals. Leadership must monitor progress and adjust the plan when necessary.',
+          },
+          {
+            type: 'steps',
+            items: [
+              'A clear desired outcome.',
+              'Detailed steps to achieve it.',
+              'Required resources.',
+              'Measurable goals.',
+              'Timelines.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Common Action Plan Outcomes',
+          },
+          {
+            type: 'table',
+            headers: ['Outcome', 'Purpose'],
+            rows: [
+              ['Security Policies', 'Document security requirements and expectations.'],
+              ['Staff Training', 'Improve awareness, skills, and compliance with policies.'],
+              ['Software Patching', 'Fix vulnerabilities through security updates.'],
+              ['Compensating Controls', 'Provide alternative protection when primary controls cannot be implemented.'],
+              ['Configuration Management', 'Track and control system configuration changes.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Software Patching',
+          },
+          {
+            type: 'paragraph',
+            text: 'Patches are often the first line of defense against software vulnerabilities. Deployment methods include automatic updates, manual installation, and centrally administered patch deployment systems.',
+          },
+          {
+            type: 'callout',
+            title: 'Test patches',
+            tone: 'warning',
+            text: 'Patches should generally be tested before deployment to avoid introducing bugs or operational problems.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Compensating Controls',
+          },
+          {
+            type: 'paragraph',
+            text: 'Compensating controls provide alternative or additional security when traditional controls are not feasible. Examples: using 2FA when biometric authentication is unavailable, or adding monitoring/network restrictions to protect a legacy system.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Tailored to the organization’s risks.',
+              'Regularly reviewed.',
+              'Implemented carefully.',
+              'Used alongside primary controls when appropriate.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'remediation-inhibitors',
+        title: 'Inhibitors to Vulnerability Remediation',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Remediation can be delayed by business requirements and operational constraints.',
+          },
+          {
+            type: 'table',
+            headers: ['Inhibitor', 'Explanation'],
+            rows: [
+              ['MoU', 'May define access, uptime, or responsibilities that conflict with remediation activities.'],
+              ['SLA', 'Contractual service requirements may prevent changes that risk service disruption.'],
+              ['Organizational Governance', 'Leadership priorities or costs may delay security initiatives.'],
+              ['Business Process Interruption', 'Changes may disrupt normal operations and cause financial or reputational damage.'],
+              ['Degraded Functionality', 'Patches may reduce system performance or cause instability.'],
+              ['Legacy Systems', 'Outdated systems may be difficult or expensive to upgrade.'],
+              ['Proprietary Systems', 'Custom systems may be difficult to modify because of architecture or limited developer resources.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'MoU vs. SLA',
+          },
+          {
+            type: 'table',
+            headers: ['MoU', 'SLA'],
+            rows: [
+              ['Memorandum of Understanding', 'Service-Level Agreement'],
+              ['Outlines objectives, expectations, and responsibilities.', 'Defines the level of service and performance requirements.'],
+              ['Generally described in the lesson as not legally binding.', 'Legally binding contract.'],
+              ['May create conflicts with security changes.', 'May block remediation due to service commitments or penalties.'],
+            ],
+          },
+          {
+            type: 'tip',
+            text: 'Exam focus: an SLA can prevent remediation if a security change risks violating contractual service requirements.',
+          },
+        ],
+      },
+      {
+        id: 'practice-questions',
+        title: 'Practice Questions',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Work through the questions without looking at the notes. Pick an answer to check it instantly.',
+          },
+          {
+            type: 'quiz',
+            questions: [
+              {
+                q: 'What is the primary purpose of vulnerability management reporting?',
+                options: [
+                  'Replace security policies',
+                  'Identify and communicate risks so they can be remediated',
+                  'Prevent all network traffic',
+                  'Eliminate the need for incident response',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'Which report provides a live view of critical data using charts and status indicators?',
+                options: [
+                  'Detailed vulnerability report',
+                  'Compliance report',
+                  'Vulnerability management dashboard',
+                  'Vulnerability summary report',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'Which report is best suited for leadership who need a high-level overview?',
+                options: [
+                  'Vulnerability summary report',
+                  'Detailed vulnerability report',
+                  'Plain-text scan output',
+                  'XML configuration report',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'Which report format is commonly useful for sharing structured data with other reporting products?',
+                options: ['Plain text', 'CSV', 'PDF', 'HTML'],
+                answer: 1,
+              },
+              {
+                q: 'Which of the following should be included in a vulnerability report?',
+                options: [
+                  'Vulnerability type',
+                  'Affected systems',
+                  'Risk levels and recommendations',
+                  'All of the above',
+                ],
+                answer: 3,
+              },
+              {
+                q: 'What can cause previously addressed vulnerabilities to reappear in a new report?',
+                options: [
+                  'Accurate asset inventory',
+                  'Incomplete asset inventory or misconfigured scans',
+                  'Correct scan credentials',
+                  'Proper scan scope',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'Which vulnerabilities typically require focused attention and dashboard tracking?',
+                options: [
+                  'Only informational vulnerabilities',
+                  'Critical, actively exploited, and zero-day vulnerabilities',
+                  'Only vulnerabilities on isolated systems',
+                  'Only vulnerabilities with available patches',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'What is the purpose of a temporary workaround?',
+                options: [
+                  'Permanently remove all software',
+                  'Mitigate a vulnerability until a patch or permanent solution is available',
+                  'Replace vulnerability scanning',
+                  'Ignore a vulnerability',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'What is the purpose of a Top N list?',
+                options: [
+                  'Hide vulnerabilities from leadership',
+                  'Highlight important trends, activities, or changes',
+                  'Replace compliance reports',
+                  'Disable monitoring',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'What do KPIs help organizations measure?',
+                options: [
+                  'Progress toward security goals and program effectiveness',
+                  'Only employee attendance',
+                  'Only software licensing costs',
+                  'The number of network cables',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'Which KPI measures the average time required to detect security incidents?',
+                options: ['Resource Allocation', 'Detection Time', 'Risk Assessment', 'Threats'],
+                answer: 1,
+              },
+              {
+                q: 'Which is a challenge associated with KPI measurement?',
+                options: [
+                  'False positives',
+                  'Irrelevant data',
+                  'Subjective incident classification',
+                  'All of the above',
+                ],
+                answer: 3,
+              },
+              {
+                q: 'What is an SLO?',
+                options: [
+                  'A security vulnerability identifier',
+                  'A measurable performance target for a service or security operation',
+                  'A type of malware',
+                  'A vulnerability scanning tool',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'What should an action plan include?',
+                options: [
+                  'Desired outcome',
+                  'Steps and resources',
+                  'Measurable goals and timelines',
+                  'All of the above',
+                ],
+                answer: 3,
+              },
+              {
+                q: 'What is often the first line of defense against software vulnerabilities?',
+                options: ['Security patches', 'Top N lists', 'Compliance dashboards', 'MoUs'],
+                answer: 0,
+              },
+              {
+                q: 'When are compensating controls commonly used?',
+                options: [
+                  'When primary security controls cannot be implemented',
+                  'Only when no vulnerabilities exist',
+                  'To replace all security policies',
+                  'Only for new systems',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'What does configuration management do?',
+                options: [
+                  'Tracks and controls system configuration changes',
+                  'Calculates CVSS scores',
+                  'Identifies CVE numbers',
+                  'Generates employee training certificates',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'Which agreement is generally described in the lesson as not legally binding?',
+                options: ['SLA', 'MoU', 'PCI DSS', 'CVSS'],
+                answer: 1,
+              },
+              {
+                q: 'Which inhibitor may prevent security changes because of contractual service requirements and financial penalties?',
+                options: ['Asset inventory', 'SLA', 'KPI', 'CVE'],
+                answer: 1,
+              },
+              {
+                q: 'Why can legacy systems inhibit vulnerability remediation?',
+                options: [
+                  'They always receive automatic patches.',
+                  'They are easy to replace.',
+                  'They may be outdated, difficult to maintain, and expensive to upgrade.',
+                  'They cannot contain vulnerabilities.',
+                ],
+                answer: 2,
+              },
+            ],
+          },
+          {
+            type: 'remember',
+            items: [
+              'Dashboard = live view; Summary = leadership/high-level; Detailed = granular remediation.',
+              'CSV for structured sharing; PDF for distribution; HTML for browser viewing.',
+              'Critical, actively exploited, and zero-day vulnerabilities need focused attention.',
+              'KPIs measure security goal progress; SLOs are measurable/achievable/realistic/flexible targets.',
+              'Patches are first-line defense; test before deployment; compensating controls provide alternatives.',
+              'MoU = generally nonbinding; SLA = legally binding and can block remediation.',
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Exam priority',
+            tone: 'success',
+            text: 'Focus on report types/formats, reporting best practices, KPIs and challenges, SLOs, action plans, compensating controls, and remediation inhibitors—especially MoU vs. SLA.',
+          },
+        ],
+      },
+    ],
   },
   {
     id: 8,
