@@ -7066,11 +7066,426 @@ export const lessons: Lesson[] = [
   },
   {
     id: 14,
-    slug: 'secure-development-automation',
-    title: 'Secure Development & Automation',
-    subtitle: 'Integrate security into software delivery and automation.',
-    status: 'coming',
-    minutes: 0,
-    sections: [],
+    slug: 'application-security-mitigation',
+    title: 'Understanding Application Security and Attack Mitigation Best Practices',
+    subtitle:
+      'Apply secure development practices and identify mitigations for overflow, injection, web, session, and application-layer attacks.',
+    objective: '2.4',
+    status: 'available',
+    minutes: 30,
+    cheatSheet: [
+      'SSDLC  Security in every stage · server-side validation always',
+      'INJECT SQLi = parameterized queries · IDOR = authz check · XXE/XML bomb harden parser',
+      'WEB    XSS encode/sanitize · traversal block ../ · RFI remote/LFI local file',
+      'SESSION Random IDs · HTTPS/secure cookies · timeout · anti-CSRF token · new ID after auth',
+    ],
+    sections: [
+      {
+        id: 'secure-development',
+        title: 'Secure Software Development Practices',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'SSDLC integrates security into every stage of software development, from design to deployment. Unlike traditional SDLC, it ensures applications are both functional and secure through continuous security testing and monitoring.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'OWASP Testing Guide',
+          },
+          {
+            type: 'list',
+            items: [
+              'Information gathering.',
+              'Configuration and deployment management.',
+              'Identity management.',
+              'Input validation.',
+              'Error handling and logging.',
+              'Cryptography.',
+              'Business logic.',
+              'Client-side testing.',
+              'Web services.',
+              'Mobile security.',
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Authentication Attacks and Protections',
+          },
+          {
+            type: 'table',
+            headers: ['Attack', 'Explanation'],
+            rows: [
+              ['On-path attack', 'Attacker intercepts communication between two endpoints.'],
+              ['Password spraying', 'Tries a small number of common passwords against multiple accounts.'],
+              ['Credential stuffing', 'Uses stolen username/password combinations against other services.'],
+              ['Broken authentication', 'Application fails to properly protect authentication or user sessions.'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Protections: strong password policies, account lockouts, MFA, HTTPS/VPN encryption, secure password reset, secure credential storage, and protection against session hijacking.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Secure Coding Practices',
+          },
+          {
+            type: 'table',
+            headers: ['Practice', 'Purpose'],
+            rows: [
+              ['Input validation', 'Checks user input before processing; must happen server-side.'],
+              ['Normalization / Sanitization', 'Converts input to consistent format / removes or neutralizes unsafe input.'],
+              ['Output encoding', 'Ensures user input is treated as data, not executable code.'],
+              ['Parameterized queries', 'Separates SQL commands from user-provided values.'],
+              ['Data protection', 'Protects sensitive information through encryption and secure storage.'],
+              ['Secure session IDs / cookies', 'Random, long, unpredictable IDs; HTTPS-only and secure cookie settings.'],
+              ['Session timeouts / Access controls', 'Ends inactive sessions; restricts access to authorized users.'],
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Server-side validation',
+            tone: 'warning',
+            text: 'Client-side input validation can be bypassed. Always perform input validation on the server.',
+          },
+        ],
+      },
+      {
+        id: 'overflow-injection',
+        title: 'Overflow and Injection Attacks',
+        blocks: [
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Overflow Attacks',
+          },
+          {
+            type: 'table',
+            headers: ['Attack', 'Explanation', 'Mitigation'],
+            rows: [
+              ['Buffer overflow', 'Writes more data into a buffer than it can hold, overwriting adjacent memory.', 'Input validation, safe coding, ASLR.'],
+              ['Heap overflow', 'Overwrites data in dynamically allocated memory.', 'Safe memory management and validation.'],
+              ['Stack overflow', 'Exceeds the memory available in the stack.', 'Safe programming and ASLR.'],
+              ['Integer overflow', 'Number exceeds max value its data type can store, potentially wrapping around.', 'Range checking and type-safe libraries.'],
+              ['Heartbleed', 'OpenSSL vulnerability exposing up to 64 KB of server memory through malformed heartbeat requests.', 'Patch OpenSSL and replace potentially compromised certificates.'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Stack stores temporary function data/local variables/return addresses; heap stores dynamically allocated memory/larger objects. Memory leak = allocated memory not released. ASLR randomizes memory locations. Least privilege limits damage. C/C++ unsafe functions like `strcpy` require careful handling.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'SQL Injection and Prompt Injection',
+          },
+          {
+            type: 'paragraph',
+            text: 'SQL injection inserts SQL commands into application input to manipulate database queries. Common targets: URL parameters, form fields, cookies, POST data, HTTP headers. Example: `\' OR 1=1--` (`1=1` always true, `--` comments out remaining SQL). Mitigation: parameterized queries and server-side input validation.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Prompt injection manipulates an AI chatbot/language model through malicious input, causing inappropriate responses, information leakage, or unauthorized actions (example: Microsoft’s Tay).',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'IDOR and XML Attacks',
+          },
+          {
+            type: 'definition',
+            term: 'IDOR (Insecure Direct Object Reference)',
+            text: 'Attacker changes a parameter referencing an object they are not authorized to access (e.g., `acctname=bob` to `acctname=alice`). Mitigation: enforce authorization checks for every requested resource.',
+          },
+          {
+            type: 'table',
+            headers: ['XML Attack', 'Explanation', 'Mitigation'],
+            rows: [
+              ['XML Bomb (Billion Laughs)', 'Expands XML entities exponentially, consuming memory and potentially crashing system.', 'Validate XML input and securely configure XML parsers.'],
+              ['XXE (XML External Entity)', 'Uses XML entities to request local or external resources, such as a server’s password file.', 'Validate XML input and securely configure XML parsers.'],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'web-session-attacks',
+        title: 'Web and Session Attacks',
+        blocks: [
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Directory Traversal and XSS',
+          },
+          {
+            type: 'paragraph',
+            text: 'Directory traversal allows access to files outside the intended web directory using sequences like `../../`; URL encoding can hide characters (`%2E%2E%2F`) and expose sensitive files like Linux `/etc/passwd`. Mitigate by validating input, restricting file access to approved directories, blocking traversal sequences, and avoiding user-supplied file paths directly.',
+          },
+          {
+            type: 'table',
+            headers: ['XSS Type', 'Explanation'],
+            rows: [
+              ['Reflected XSS', 'Malicious script is returned by the server in response to a request, often through a crafted link.'],
+              ['Persistent/Stored XSS', 'Malicious script is stored in the application (e.g., database) and executes for future visitors.'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'XSS mitigation: input validation, sanitization, and context-appropriate output encoding.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'File Inclusion',
+          },
+          {
+            type: 'pairs',
+            items: [
+              { term: 'RFI (Remote File Inclusion)', text: 'Attacker forces an application to include a malicious file hosted remotely.' },
+              { term: 'LFI (Local File Inclusion)', text: 'Attacker forces an application to include or execute a file already present on the server.' },
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Mitigation: validate file paths and restrict applications to approved files and locations.',
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Session Attacks',
+          },
+          {
+            type: 'paragraph',
+            text: 'HTTP is stateless, so websites use cookies and sessions. Session cookies are stored in memory and removed when browser closes; persistent cookies remain until deleted/expired.',
+          },
+          {
+            type: 'table',
+            headers: ['Attack', 'Explanation', 'Protection'],
+            rows: [
+              ['Session hijacking', 'Attacker steals or takes over an existing session ID.', 'HTTPS, secure cookies, new session IDs.'],
+              ['Session prediction', 'Attacker predicts future session tokens.', 'Random, unpredictable session tokens.'],
+              ['CSRF/XSRF', 'Tricks an authenticated user’s browser into performing an unwanted action.', 'Unique, unpredictable anti-CSRF tokens.'],
+              ['Cookie poisoning', 'Attacker modifies cookie contents to exploit an application.', 'Validate/protect cookie contents; encrypt sensitive cookie data.'],
+              ['Session fixation', 'Attacker makes a victim use a session ID known to the attacker.', 'Generate a new session ID after authentication.'],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'other-vulnerabilities',
+        title: 'Other Application Vulnerabilities and Mitigation Controls',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Vulnerability', 'Explanation', 'Mitigation'],
+            rows: [
+              ['Broken access control', 'Application fails to enforce permissions correctly, allowing unauthorized access/modification.', 'Proper authorization checks and regular security testing.'],
+              ['SSRF', 'Attacker manipulates a web app into sending unauthorized requests to internal/external systems.', 'Validate input, allow only trusted hosts, block unauthorized outbound requests, firewalls/segmentation, secure coding.'],
+              ['Data poisoning', 'Attacker manipulates AI/ML training data, causing inaccurate/biased/unreliable results.', 'Data validation, diversity, anomaly detection, robust models, regular testing/auditing.'],
+            ],
+          },
+          {
+            type: 'heading',
+            level: 3,
+            text: 'Implementing Controls to Prevent Attacks',
+          },
+          {
+            type: 'list',
+            items: [
+              'Apply security throughout the development lifecycle.',
+              'Validate and sanitize input.',
+              'Use encryption and proper key management.',
+              'Enforce authentication and access controls.',
+              'Patch and maintain applications.',
+              'Perform regular security testing.',
+              'Train developers and users.',
+              'Review application security regularly.',
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'End-of-life applications',
+            tone: 'warning',
+            text: 'End-of-life applications no longer receive vendor security patches, making patching unavailable. They should be replaced or isolated with appropriate compensating controls.',
+          },
+        ],
+      },
+      {
+        id: 'practice-questions',
+        title: 'Practice Questions',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Work through the questions without looking at the notes. Pick an answer to check it instantly.',
+          },
+          {
+            type: 'quiz',
+            questions: [
+              {
+                q: 'What is the main difference between SSDLC and traditional SDLC?',
+                options: [
+                  'SSDLC focuses only on application performance.',
+                  'SSDLC integrates security throughout development.',
+                  'SSDLC removes the testing stage.',
+                  'SSDLC focuses only on user requirements.',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'An attacker tries a few common passwords against many different user accounts. What is this attack?',
+                options: ['Credential stuffing', 'Session hijacking', 'Password spraying', 'Brute-force encryption'],
+                answer: 2,
+              },
+              {
+                q: 'Which security control must always be implemented on the server side?',
+                options: ['Input validation', 'User interface validation', 'Browser-side formatting', 'Client-side error messages'],
+                answer: 0,
+              },
+              {
+                q: 'What is the purpose of output encoding?',
+                options: [
+                  'Encrypt database passwords.',
+                  'Randomize session identifiers.',
+                  'Prevent unauthorized network access.',
+                  'Ensure user input is treated as data rather than executable code.',
+                ],
+                answer: 3,
+              },
+              {
+                q: 'Which technique is most effective against SQL injection?',
+                options: ['Disabling cookies', 'Parameterized queries', 'Increasing session timeouts', 'Using stronger Wi-Fi encryption'],
+                answer: 1,
+              },
+              {
+                q: 'What does ASLR do?',
+                options: [
+                  'Randomizes memory locations to make exploitation harder.',
+                  'Encrypts all application files.',
+                  'Blocks SQL queries.',
+                  'Prevents password spraying.',
+                ],
+                answer: 0,
+              },
+              {
+                q: 'Which vulnerability allows an attacker to read up to 64 KB of server memory through a malformed heartbeat request?',
+                options: ['Heartbleed', 'SQL injection', 'Integer overflow', 'Directory traversal'],
+                answer: 0,
+              },
+              {
+                q: 'What happens during an integer overflow?',
+                options: [
+                  "A user accesses another user's account.",
+                  'A server sends unauthorized HTTP requests.',
+                  'A number exceeds the maximum value its data type can store.',
+                  'A script executes in a browser.',
+                ],
+                answer: 2,
+              },
+              {
+                q: "An attacker injects `' OR 1=1--` into a login form. What type of attack is this?",
+                options: ['XXE', 'SQL injection', 'CSRF', 'SSRF'],
+                answer: 1,
+              },
+              {
+                q: "An attacker changes `acctname=bob` to `acctname=alice` and accesses Alice's information. What vulnerability is being exploited?",
+                options: ['Buffer overflow', 'Prompt injection', 'Insecure direct object reference', 'Session prediction'],
+                answer: 2,
+              },
+              {
+                q: 'Which XML attack uses exponential entity expansion to consume system memory?',
+                options: ['XXE', 'XML Bomb', 'XSS', 'RFI'],
+                answer: 1,
+              },
+              {
+                q: "Which XML attack can request a server's local password file?",
+                options: ['XML Bomb', 'SQL injection', 'Stored XSS', 'XXE'],
+                answer: 3,
+              },
+              {
+                q: 'An attacker uses `../../etc/passwd` to access a server file. What is this attack?',
+                options: ['Directory traversal', 'Credential stuffing', 'Session fixation', 'Data poisoning'],
+                answer: 0,
+              },
+              {
+                q: "Malicious JavaScript is stored in a website's comment section and executes whenever future visitors view the page. What is this?",
+                options: ['Reflected XSS', 'Stored XSS', 'CSRF', 'SSRF'],
+                answer: 1,
+              },
+              {
+                q: 'What is the difference between RFI and LFI?',
+                options: [
+                  'RFI targets databases; LFI targets cookies.',
+                  'RFI steals sessions; LFI predicts sessions.',
+                  'RFI includes a remote file; LFI includes a local file.',
+                  'RFI targets memory; LFI targets network traffic.',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'An attacker predicts a future valid session token to take over a session. What is this attack?',
+                options: ['Cookie poisoning', 'Session hijacking', 'CSRF', 'Session prediction'],
+                answer: 3,
+              },
+              {
+                q: 'What is the primary purpose of an anti-CSRF token?',
+                options: [
+                  'Prevent SQL injection.',
+                  "Verify that a request was legitimately generated through the user's application session.",
+                  'Encrypt database records.',
+                  'Prevent buffer overflows.',
+                ],
+                answer: 1,
+              },
+              {
+                q: 'An attacker manipulates a vulnerable web application into sending requests to internal systems. What is this attack?',
+                options: ['SSRF', 'XSS', 'RFI', 'Password spraying'],
+                answer: 0,
+              },
+              {
+                q: 'What is the primary goal of a data poisoning attack?',
+                options: [
+                  'Steal session cookies.',
+                  'Overflow application memory.',
+                  'Corrupt AI/ML training data to influence model results.',
+                  'Access unauthorized server files.',
+                ],
+                answer: 2,
+              },
+              {
+                q: 'Which combination provides the best protection against session-related attacks?',
+                options: [
+                  'Short passwords and permanent sessions.',
+                  'Client-side validation only.',
+                  'Shared session IDs between users.',
+                  'Random session IDs, secure cookies, HTTPS, and session timeouts.',
+                ],
+                answer: 3,
+              },
+            ],
+          },
+          {
+            type: 'remember',
+            items: [
+              'SSDLC = security throughout lifecycle; OWASP Testing Guide = structured web app testing.',
+              'Password spraying = few passwords/many accounts; Credential stuffing = stolen creds reused; On-path = intercepts communication.',
+              'Server-side validation always; output encoding treats input as data; parameterized queries prevent SQLi.',
+              'Buffer/heap/stack/integer overflow distinctions; Heartbleed leaks up to 64 KB; ASLR randomizes memory.',
+              'IDOR = change object reference + missing authz check; XML Bomb = entity expansion; XXE = external/local resource request.',
+              'Directory traversal uses ../; Reflected XSS returned in response; Stored XSS persisted; RFI remote file, LFI local file.',
+              'Session hijacking steals existing ID; prediction guesses future token; CSRF uses anti-CSRF token; fixation = new ID after auth.',
+              'SSRF makes server send unauthorized requests; data poisoning corrupts ML training data; EOL apps replace/isolate.',
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Exam priority',
+            tone: 'success',
+            text: 'Distinguish attack types (SQLi, XSS, CSRF, SSRF, XXE, IDOR, traversal, session attacks, overflows) and match each to its primary mitigation.',
+          },
+        ],
+      },
+    ],
   },
 ]
